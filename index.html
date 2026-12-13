@@ -6,72 +6,71 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#000000">
-<title>HYDRA // OVERLORD-X</title>
+<title>HYDRA // BLACKHAT</title>
 <style>
-:root{--g:#00ff9c;--gd:#00ff9c33;--a:#ffb000;--r:#ff2e4d;--b:#5aa9ff;--bg:#000;--pnl:#040608}
+:root{--g:#00ff9c;--gd:#00ff9c33;--a:#ffb000;--r:#ff2e4d;--b:#5aa9ff;--bg:#000;--pnl:#020504}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--g);font:11px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-x:hidden}
-body{min-height:100dvh;padding:calc(env(safe-area-inset-top) + 6px) 6px calc(env(safe-area-inset-bottom) + 6px);display:flex;flex-direction:column;gap:6px}
-body::after{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,255,156,.02) 0 1px,transparent 1px 3px);opacity:.8;mix-blend-mode:screen}
-header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px solid var(--gd);padding-bottom:6px}
-.brand{font-weight:900;letter-spacing:.2em;font-size:14px;color:var(--g);text-shadow:0 0 10px var(--g)}
-.hdr-r{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:9px;letter-spacing:.1em}
-.tgl{background:transparent;border:1px solid var(--gd);color:var(--g);font:inherit;font-size:9px;padding:3px 6px;border-radius:2px;cursor:pointer;transition:all .2s}
-.tgl.on{background:var(--r);color:#fff;border-color:var(--r);box-shadow:0 0 10px var(--r);font-weight:800}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g);animation:pulse 1.4s infinite}
-@keyframes pulse{50%{opacity:.2}}
+html,body{margin:0;background:var(--bg);color:var(--g);font:11px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-x:hidden;overflow-y:hidden}
+body{height:100dvh;padding:calc(env(safe-area-inset-top) + 4px) 6px calc(env(safe-area-inset-bottom) + 4px);display:flex;flex-direction:column;gap:4px;position:relative}
+#matrix-rain{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;opacity:0.15}
+body::after{content:"";position:fixed;inset:0;z-index:998;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,255,156,.03) 0 1px,transparent 1px 3px);opacity:.8;mix-blend-mode:screen}
+header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px solid var(--gd);padding-bottom:4px}
+.brand{font-weight:900;letter-spacing:.2em;font-size:14px;color:var(--g);text-shadow:0 0 10px var(--g);position:relative}
+.brand::before,.brand::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;background:var(--bg)}
+.brand::before{left:2px;text-shadow:-1px 0 red;animation:glitch 3s infinite linear alternate-reverse;clip:rect(0, 900px, 0, 0)}
+.brand::after{left:-2px;text-shadow:-1px 0 blue;animation:glitch 2s infinite linear alternate-reverse;clip:rect(0, 900px, 0, 0)}
+@keyframes glitch{0%{clip:rect(10px,999px,20px,0)}20%{clip:rect(50px,999px,60px,0)}40%{clip:rect(30px,999px,40px,0)}60%{clip:rect(80px,999px,90px,0)}80%{clip:rect(15px,999px,25px,0)}100%{clip:rect(60px,999px,70px,0)}}
+
+.hdr-r{margin-left:auto;display:flex;gap:4px;align-items:center;font-size:9px;letter-spacing:.1em}
+.tgl{background:transparent;border:1px solid var(--gd);color:var(--g);font:inherit;font-size:8px;padding:2px 4px;border-radius:2px;cursor:pointer;transition:all .2s;text-transform:uppercase}
+.tgl.on{background:var(--g);color:#000;font-weight:800;box-shadow:0 0 8px var(--g)}
+.tgl.danger.on{background:var(--r);color:#fff;box-shadow:0 0 8px var(--r);border-color:var(--r)}
 .tabs{display:flex;border:1px solid var(--gd);border-radius:2px;overflow-x:auto;scrollbar-width:none;background:#020504}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:1 0 auto;background:transparent;border:none;color:var(--g);font:inherit;font-size:9px;padding:8px 6px;letter-spacing:.1em;opacity:.5;min-width:60px;cursor:pointer;transition:all .2s}
-.tab.on{background:var(--g);color:#000;font-weight:800;opacity:1}
-.pane{display:none;flex-direction:column;gap:6px}
-.pane.on{display:flex;animation:fadein .3s ease-out}
+.tab{flex:1 0 auto;background:transparent;border:none;color:var(--g);font:inherit;font-size:9px;padding:6px 4px;letter-spacing:.1em;opacity:.5;min-width:55px;cursor:pointer;transition:all .2s}
+.tab.on{background:var(--g);color:#000;font-weight:800;opacity:1;text-shadow:none}
+.pane{display:none;flex-direction:column;gap:4px;flex:1;overflow-y:auto}
+.pane.on{display:flex;animation:fadein .2s ease-out}
 @keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.chips{display:flex;gap:4px;overflow-x:auto;padding:1px 0;scrollbar-width:none}
+.chips{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1px solid var(--gd);background:transparent;color:var(--g);font:inherit;font-size:10px;padding:4px 8px;border-radius:2px;cursor:pointer}
+.chip{flex:0 0 auto;border:1px solid var(--gd);background:transparent;color:var(--g);font:inherit;font-size:9px;padding:3px 6px;border-radius:2px;cursor:pointer}
 .chip.on{background:var(--g);color:#000;font-weight:700}
-.price-row{display:flex;align-items:baseline;gap:8px;padding:2px 4px}
-.price-row b{font-size:24px;text-shadow:0 0 10px var(--gd);letter-spacing:-.02em}
+.price-row{display:flex;align-items:baseline;gap:6px;padding:2px}
+.price-row b{font-size:20px;text-shadow:0 0 10px var(--gd);letter-spacing:-.02em}
 .up{color:var(--g)}.dn{color:var(--r)}.mid{color:var(--a)}.good{color:var(--g)}.bad{color:var(--r)}
-#chartwrap{position:relative;height:24vh;min-height:160px;border:1px solid var(--gd);background:#020504;border-radius:2px;overflow:hidden}
+#chartwrap{position:relative;height:22vh;min-height:140px;border:1px solid var(--gd);background:#020504;border-radius:2px;overflow:hidden}
 #chart,#equity-chart{width:100%;height:100%;display:block}
-.panel{border:1px solid var(--gd);background:var(--pnl);padding:8px;border-radius:2px;position:relative;overflow:hidden}
-.panel::before{content:"";position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--g),transparent);opacity:.5}
-.phead{display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:.12em;opacity:.7;margin-bottom:6px;color:var(--g)}
+.panel{border:1px solid var(--gd);background:var(--pnl);padding:6px;border-radius:2px;position:relative}
+.phead{display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:.1em;opacity:.7;margin-bottom:4px;color:var(--g)}
 .phead b{color:var(--a);font-weight:600;opacity:1}
 
-/* BRAIN */
-#brain-canvas{width:100%;height:160px;display:block;margin-bottom:6px;border-radius:2px;background:#000}
-.brain-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-#brain-action{font-size:32px;font-weight:900;letter-spacing:.15em;line-height:1;text-shadow:0 0 20px currentColor}
+/* NEURAL */
+#brain-canvas{width:100%;height:150px;display:block;margin-bottom:4px;border-radius:2px;background:#000}
+.brain-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+#brain-action{font-size:26px;font-weight:900;letter-spacing:.15em;line-height:1;text-shadow:0 0 15px currentColor}
 #brain-action.BUY{color:var(--g)} #brain-action.SELL{color:var(--r)} #brain-action.HOLD{color:var(--a)}
-.brain-stats{text-align:right;font-size:10px;line-height:1.5;opacity:.8}
-.bar{height:6px;background:#0a1a14;margin:6px 0;border-radius:3px;overflow:hidden;display:flex}
-.bar .b-buy{background:var(--g);height:100%;transition:width .2s}
-.bar .b-sell{background:var(--r);height:100%;transition:width .2s}
-.bar .b-hold{background:var(--a);height:100%;transition:width .2s}
+.brain-stats{text-align:right;font-size:9px;line-height:1.4;opacity:.8}
+.bar{height:4px;background:#0a1a14;margin:4px 0;border-radius:2px;overflow:hidden;display:flex}
+.bar .b-buy{background:var(--g);height:100%;transition:width .1s}
+.bar .b-sell{background:var(--r);height:100%;transition:width .1s}
+.bar .b-hold{background:var(--a);height:100%;transition:width .1s}
 
-/* MATRIX */
-#agent-grid{display:grid;grid-template-columns:repeat(40,1fr);gap:1px;margin-top:6px;background:#111;padding:1px;border-radius:2px}
-.agent-dot{width:100%;aspect-ratio:1;background:#000;border-radius:1px;transition:background .1s}
-.agent-dot.buy{background:var(--g);box-shadow:0 0 4px var(--g)}
-.agent-dot.sell{background:var(--r);box-shadow:0 0 4px var(--r)}
-.agent-dot.hold{background:var(--a);opacity:.2}
+/* MATRIX CANVAS */
+#matrix-canvas{width:100%;height:45vh;display:block;background:#000;border:1px solid var(--gd);border-radius:2px}
 
 /* STATS */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:10px}
-.grid div{border:1px solid var(--gd);padding:5px;border-radius:2px;text-align:center;background:#020504}
-.grid span{display:block;font-size:8px;opacity:.55;letter-spacing:.1em;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;font-size:10px}
+.grid div{border:1px solid var(--gd);padding:4px;border-radius:2px;text-align:center;background:#020504}
+.grid span{display:block;font-size:8px;opacity:.55;letter-spacing:.1em;margin-bottom:1px}
 .grid b{font-size:11px}
 
-#log{flex:1;min-height:50px;max-height:80px;overflow:auto;border:1px solid var(--gd);background:#020504;padding:4px 6px;font-size:9px;line-height:1.5;border-radius:2px}
-#log div{opacity:.85;margin-bottom:2px;animation:typein .2s ease-out}
-@keyframes typein{from{opacity:0;transform:translateX(-5px)}to{opacity:.85;transform:none}}
-#log div::before{content:"sys@overlord:~# ";color:var(--a);opacity:.7}
+#log{height:70px;overflow:auto;border:1px solid var(--gd);background:#020504;padding:4px;font-size:8.5px;line-height:1.4;border-radius:2px;margin-top:auto}
+#log div{opacity:.85;margin-bottom:1px}
+#log div::before{content:"root@blackhat:~# ";color:var(--a);opacity:.7}
 
-#overlay{position:fixed;inset:0;background:rgba(255,0,0,0.85);z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;text-align:center;animation:flashRed 1s infinite}
-@keyframes flashRed{0%,100%{background:rgba(255,0,0,0.85)}50%{background:rgba(100,0,0,0.95)}}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;color:var(--r);font-weight:900;text-align:center;border:5px solid var(--r);animation:flashRed 1s infinite}
+@keyframes flashRed{0%,100%{border-color:var(--r);box-shadow:inset 0 0 50px var(--r)}50%{border-color:#500;box-shadow:inset 0 0 100px #500}}
 
 #boot{position:fixed;inset:0;background:#000;z-index:2000;padding:24px;display:flex;align-items:center;justify-content:center}
 #bootlog{color:var(--g);font-size:11px;line-height:1.8;white-space:pre-wrap;max-width:340px;width:100%;font-family:inherit}
@@ -79,28 +78,31 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
 </style>
 </head>
 <body>
+<canvas id="matrix-rain"></canvas>
 
 <div id="overlay">
-  <div style="font-size:40px">LIQUIDATED</div>
-  <div style="font-size:14px;margin-top:10px">ACCOUNT BLOWN. LEVERAGE EXCEEDED.</div>
-  <button onclick="location.reload()" style="margin-top:20px;background:#fff;color:#000;border:none;padding:10px 20px;font-weight:bold;border-radius:4px">REBOOT SYSTEM</button>
+  <div style="font-size:40px;letter-spacing:5px;text-shadow:0 0 20px var(--r)">SYSTEM HALTED</div>
+  <div style="font-size:14px;margin-top:10px;color:#fff">ACCOUNT LIQUIDATED.</div>
+  <div style="font-size:12px;margin-top:5px;color:var(--r)">LEVERAGE EXCEEDED THRESHOLD.</div>
+  <button onclick="location.reload()" style="margin-top:20px;background:var(--r);color:#000;border:none;padding:10px 20px;font-weight:bold;border-radius:2px">REBOOT MATRIX</button>
 </div>
 
 <div id="boot"><pre id="bootlog"></pre></div>
 
 <header>
-  <div class="brand">OVERLORD-X</div>
+  <div class="brand" data-text="HYDRA//BH">HYDRA//BH</div>
   <div class="hdr-r">
-    <button class="tgl" id="sniper-btn">SNIPER: OFF</button>
-    <span id="sys-status">BOOTING</span>
+    <button class="tgl" id="sniper-btn">SNIPER</button>
+    <span id="sys-status">BOOT</span>
   </div>
 </header>
 
 <nav class="tabs" id="tabs">
-  <button class="tab on" data-t="term">TERMINAL</button>
+  <button class="tab on" data-t="term">TERM</button>
   <button class="tab" data-t="brain">NEURAL</button>
-  <button class="tab" data-t="matrix">MATRIX</button>
-  <button class="tab" data-t="portfolio">PORTFOLIO</button>
+  <button class="tab" data-t="matrix">SWARM</button>
+  <button class="tab" data-t="portfolio">PNL</button>
+  <button class="tab" data-t="hack">HACK</button>
 </nav>
 
 <!-- TERMINAL -->
@@ -115,7 +117,7 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
       <div id="term-action" class="HOLD">HOLD</div>
       <div class="brain-stats">
         <div>CONSENSUS <b id="term-conf">0%</b></div>
-        <div>LEVERAGE <b style="color:var(--r)">20x</b></div>
+        <div>LEVERAGE <b id="term-lev" style="color:var(--a)">20x</b></div>
       </div>
     </div>
     <div class="bar" id="term-bar">
@@ -129,13 +131,13 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
 <!-- BRAIN -->
 <section class="pane" id="pane-brain">
   <div class="panel">
-    <div class="phead"><span>NEURAL CORE</span><b id="brain-meta">FITNESS: 0</b></div>
+    <div class="phead"><span>NEURAL CORE (BEST AGENT)</span><b id="brain-meta">FIT: 0</b></div>
     <canvas id="brain-canvas"></canvas>
     <div class="brain-top">
       <div id="brain-action" class="HOLD">HOLD</div>
       <div class="brain-stats">
-        <div>CONFIDENCE <b id="brain-conf">0%</b></div>
-        <div>AGREEMENT <b id="brain-agree">0/1000</b></div>
+        <div>CONF <b id="brain-conf">0%</b></div>
+        <div>VOTES <b id="brain-agree">0/5000</b></div>
       </div>
     </div>
     <div class="bar" id="brain-bar">
@@ -148,26 +150,39 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
 
 <!-- MATRIX -->
 <section class="pane" id="pane-matrix">
-  <div class="panel">
-    <div class="phead"><span>SWARM TELEMETRY</span><b>1000 NODES</b></div>
-    <div id="agent-grid"></div>
-  </div>
+  <div class="phead" style="padding:0 4px;"><span>SWARM TELEMETRY</span><b>5000 NODES</b></div>
+  <canvas id="matrix-canvas"></canvas>
 </section>
 
 <!-- PORTFOLIO -->
 <section class="pane" id="pane-portfolio">
   <div class="panel">
-    <div class="phead"><span>MARGIN ACCOUNT (20x)</span><b id="pf-balance">$10,000.00</b></div>
+    <div class="phead"><span>MARGIN ENGINE</span><b id="pf-balance">$10,000.00</b></div>
     <div class="grid">
-      <div><span>EQUITY</span><b id="pf-equity" class="good">$10,000.00</b></div>
+      <div><span>EQUITY</span><b id="pf-equity" class="good">$10,000</b></div>
       <div><span>UNREALIZED</span><b id="pf-pnl" class="good">$0.00</b></div>
       <div><span>POSITION</span><b id="pf-pos" class="mid">FLAT</b></div>
       <div><span>ENTRY</span><b id="pf-entry">—</b></div>
       <div><span>LIQ PRICE</span><b id="pf-liq" class="bad">—</b></div>
-      <div><span>MARGIN RATIO</span><b id="pf-margin" class="good">0%</b></div>
+      <div><span>TRAILING</span><b id="pf-trail" class="mid">OFF</b></div>
     </div>
-    <div style="position:relative;height:120px;border:1px solid var(--gd);border-radius:2px;overflow:hidden;margin-top:8px;background:#020504">
+    <div style="position:relative;height:100px;border:1px solid var(--gd);border-radius:2px;overflow:hidden;margin-top:6px;background:#020504">
       <canvas id="equity-chart"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- HACK -->
+<section class="pane" id="pane-hack">
+  <div class="panel" style="border-color:var(--r)">
+    <div class="phead" style="color:var(--r)"><span>EXPLOIT PROTOCOLS</span><b>DANGER</b></div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+      <button class="tgl danger" id="lev-btn" style="padding:8px;font-size:11px;text-align:left;">LEVERAGE: <span style="float:right">20x</span></button>
+      <button class="tgl danger" id="comp-btn" style="padding:8px;font-size:11px;text-align:left;">AUTO-COMPOUND: <span style="float:right">OFF</span></button>
+      <button class="tgl danger" id="trail-btn" style="padding:8px;font-size:11px;text-align:left;">TRAILING STOP: <span style="float:right">OFF</span></button>
+    </div>
+    <div style="font-size:9px;opacity:.6;margin-top:10px;line-height:1.4;color:var(--r)">
+      WARNING: 100x leverage causes immediate liquidation on 1% adverse move. Auto-compound risks entire balance on every trade.
     </div>
   </div>
 </section>
@@ -178,7 +193,7 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 
-// --- WORKER SOURCE ---
+// --- WORKER SOURCE (5000 AGENTS) ---
 const workerCode = `
 let agents = [];
 let candles = [];
@@ -202,17 +217,10 @@ function forward(agent, inputs) {
 
 function initAgents() {
   agents = [];
-  for(let i=0; i<1000; i++) {
+  for(let i=0; i<5000; i++) {
     agents.push({
       id: i,
-      w1: [
-        Array(3).fill(0).map(()=>Math.random()*2-1),
-        Array(3).fill(0).map(()=>Math.random()*2-1),
-        Array(3).fill(0).map(()=>Math.random()*2-1),
-        Array(3).fill(0).map(()=>Math.random()*2-1),
-        Array(3).fill(0).map(()=>Math.random()*2-1),
-        Array(3).fill(0).map(()=>Math.random()*2-1) // 6th input for OBI
-      ],
+      w1: Array(6).fill(0).map(()=>Array(3).fill(0).map(()=>Math.random()*2-1)),
       w2: Array(3).fill(0).map(()=>Math.random()*2-1),
       bias1: Array(3).fill(0).map(()=>Math.random()*2-1),
       bias2: Math.random()*2-1,
@@ -225,12 +233,12 @@ function initAgents() {
 
 function evolve() {
   agents.sort((a,b) => b.fitness - a.fitness);
-  const elite = agents.slice(0, 100);
+  const elite = agents.slice(0, 500);
   const newAgents = [];
-  for(let i=0; i<100; i++) { elite[i].fitness = 0; newAgents.push(elite[i]); }
-  for(let i=100; i<1000; i++) {
-    const p1 = elite[Math.floor(Math.random()*100)];
-    const p2 = elite[Math.floor(Math.random()*100)];
+  for(let i=0; i<500; i++) { elite[i].fitness = 0; newAgents.push(elite[i]); }
+  for(let i=500; i<5000; i++) {
+    const p1 = elite[Math.floor(Math.random()*500)];
+    const p2 = elite[Math.floor(Math.random()*500)];
     const child = {
       id: i,
       w1: p1.w1.map((row, r) => row.map((val, c) => Math.random() > 0.5 ? p1.w1[r][c] : p2.w1[r][c])),
@@ -291,7 +299,7 @@ function processCandles(cs, obi) {
       if (a.lastPrediction < -0.2 && actualMove < 0) a.fitness += 1;
     }
     lastEvalCandle = candles[n].t;
-    if (candles[n].t % 5 === 0) evolve(); 
+    if (candles[n].t % 3 === 0) evolve(); 
   }
   
   let rsi = (ind.rsi14[n] - 50) / 50;
@@ -300,11 +308,10 @@ function processCandles(cs, obi) {
   let vol = Math.min(1, candles[n].v / 1000);
   let macd = (candles[n].c - ind.ema20[n]) / p;
   
-  // Inputs including OBI (Order Book Imbalance)
   let inputs = [rsi, emaDiff, macd, cvd, vol, obi];
   
   let buyVotes = 0, sellVotes = 0, holdVotes = 0;
-  const states = new Array(1000);
+  const states = new Uint8Array(5000);
   let bestAgent = agents[0];
   
   for(let i=0; i<agents.length; i++) {
@@ -312,8 +319,8 @@ function processCandles(cs, obi) {
     let pred = forward(a, inputs);
     a.lastPrediction = pred;
     
-    if (pred > 0.2) { buyVotes++; states[i] = 1; }
-    else if (pred < -0.2) { sellVotes++; states[i] = 2; }
+    if (pred > 0.15) { buyVotes++; states[i] = 1; }
+    else if (pred < -0.15) { sellVotes++; states[i] = 2; }
     else { holdVotes++; states[i] = 0; }
     
     if (a.fitness > bestAgent.fitness) bestAgent = a;
@@ -321,7 +328,7 @@ function processCandles(cs, obi) {
   
   self.postMessage({ 
     type: 'tick', buyVotes, sellVotes, holdVotes, price: p, 
-    states: states.join(''), gen: generation, bestAgent, inputs 
+    states: states, gen: generation, bestAgent, inputs 
   });
 }
 
@@ -348,156 +355,189 @@ let candles = [];
 let ws = null;
 let sniperMode = false;
 
-const blob = new Blob([workerCode], {type: 'application/javascript'});
-const worker = new Worker(URL.createObjectURL(blob));
+// PORTFOLIO ENGINE
+let leverage = 20;
+let autoCompound = false;
+let trailingStop = false;
+let trailPrice = 0;
 
-let currentAction = 'HOLD';
-let currentWeights = null;
-let currentInputs = [0,0,0,0,0,0];
-
-// PORTFOLIO STATE (20x LEVERAGE)
-const START_BAL = 10000;
-const LEVERAGE = 20;
-let balance = START_BAL;
-let position = 0; // 1=Long, -1=Short, 0=Flat
+let balance = 10000;
+let position = 0; 
 let positionSize = 0;
 let entryPrice = 0;
 let liqPrice = 0;
-let equityHistory = [START_BAL];
+let equityHistory = [10000];
 let isDead = false;
+let currentAction = 'HOLD';
 
-async function fetchOBI() {
-  try {
-    const r = await fetch(CFG.depth(symbol)).then(r=>r.json());
-    let bidV = 0, askV = 0;
-    r.bids.forEach(b => bidV += +b[1]);
-    r.asks.forEach(a => askV += +a[1]);
-    return bidV / (bidV + askV); // 0.5 = neutral, >0.5 = buy pressure
-  } catch(e) { return 0.5; }
-}
+const blob = new Blob([workerCode], {type: 'application/javascript'});
+const worker = new Worker(URL.createObjectURL(blob));
 
-worker.onmessage = function(e) {
+// MATRIX RAIN BG
+const rainCv = $('#matrix-rain'), rainCtx = rainCv.getContext('2d');
+rainCv.width = window.innerWidth; rainCv.height = window.innerHeight;
+const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$+-*/=%\"'#&_(),.;:?!\\|{}<>[]^~".split("");
+const drops = Array(Math.floor(window.innerWidth/14)).fill(1);
+setInterval(() => {
+  rainCtx.fillStyle = "rgba(0, 0, 0, 0.05)";
+  rainCtx.fillRect(0, 0, rainCv.width, rainCv.height);
+  rainCtx.fillStyle = "#0F0";
+  for(let i=0; i<drops.length; i++) {
+    rainCtx.fillText(chars[Math.floor(Math.random()*chars.length)], i*14, drops[i]*14);
+    if(drops[i]*14 > rainCv.height && Math.random() > 0.975) drops[i] = 0;
+    drops[i]++;
+  }
+}, 50);
+
+/* ---------- WORKER MSG ---------- */
+worker.onmessage = async function(e) {
   if(isDead) return;
-  
   const { type, buyVotes, sellVotes, holdVotes, price, states, gen, bestAgent, inputs } = e.data;
   
   if (type === 'agents_init') {
-    log(`OVERLORD-X: ${e.data.count} nets active. 20x Leverage Armed.`);
+    log(`BLACKHAT OS: ${e.data.count} neural nets injected.`);
     $('#sys-status').textContent = 'LIVE';
   }
   
   if (type === 'tick') {
     $('#price').textContent = fmt(price);
+    $('#term-lev').textContent = leverage + 'x';
+    $('#pf-trail').textContent = trailingStop ? 'ON' : 'OFF';
+    
+    // Render Canvas Matrix (5000 dots)
+    renderMatrix(states);
     
     if(bestAgent) {
-      currentWeights = { w1: bestAgent.w1, w2: bestAgent.w2 };
-      currentInputs = inputs;
-    }
-    
-    // Matrix
-    for(let i=0; i<1000; i++){
-      const dot = document.getElementById('dot-'+i);
-      if(!dot) continue;
-      const val = states[i];
-      const cls = val === 1 ? 'agent-dot buy' : (val === 2 ? 'agent-dot sell' : 'agent-dot hold');
-      if (dot.className !== cls) dot.className = cls;
+      window.currentWeights = { w1: bestAgent.w1, w2: bestAgent.w2 };
+      window.currentInputs = inputs;
     }
     
     // Consensus Logic
     let action = 'HOLD';
     let conf = 0;
-    const reqVotes = sniperMode ? 800 : 600;
+    const reqVotes = sniperMode ? 4000 : 3000; // 80% or 60% of 5000
     
-    if (buyVotes >= reqVotes) { action = 'BUY'; conf = (buyVotes/10); }
-    else if (sellVotes >= reqVotes) { action = 'SELL'; conf = (sellVotes/10); }
+    if (buyVotes >= reqVotes) { action = 'BUY'; conf = (buyVotes/50); }
+    else if (sellVotes >= reqVotes) { action = 'SELL'; conf = (sellVotes/50); }
     
-    // Execute Trade
-    if (action !== currentAction) {
+    // Trade Execution
+    if (action !== currentAction && action !== 'HOLD') {
+      // Close previous
+      if (position === 1) { balance += (price - entryPrice) / entryPrice * positionSize; }
+      if (position === -1) { balance += (entryPrice - price) / entryPrice * positionSize; }
+      
+      if (balance <= 0) { liquidate(); return; }
+      
       if (action === 'BUY') {
-        if (position === -1) closePosition(price);
-        position = 1; entryPrice = price; positionSize = balance * LEVERAGE;
-        liqPrice = entryPrice * (1 - (1/LEVERAGE));
-        log(`LONG 20x @ ${fmt(price)} | Liq: ${fmt(liqPrice)}`);
-        flashScreen('#00ff9c');
+        position = 1; entryPrice = price; trailPrice = price;
+        let size = autoCompound ? balance : 1000;
+        positionSize = size * leverage;
+        liqPrice = entryPrice * (1 - (1/leverage));
+        log(`[LONG] ${leverage}x @ ${fmt(price)} | Size: $${positionSize.toFixed(0)}`);
       } else if (action === 'SELL') {
-        if (position === 1) closePosition(price);
-        position = -1; entryPrice = price; positionSize = balance * LEVERAGE;
-        liqPrice = entryPrice * (1 + (1/LEVERAGE));
-        log(`SHORT 20x @ ${fmt(price)} | Liq: ${fmt(liqPrice)}`);
-        flashScreen('#ff2e4d');
+        position = -1; entryPrice = price; trailPrice = price;
+        let size = autoCompound ? balance : 1000;
+        positionSize = size * leverage;
+        liqPrice = entryPrice * (1 + (1/leverage));
+        log(`[SHORT] ${leverage}x @ ${fmt(price)} | Size: $${positionSize.toFixed(0)}`);
       }
       currentAction = action;
     }
     
-    // Check Liquidation & Equity
+    // Trailing Stop Logic
+    if (trailingStop && position !== 0) {
+      if (position === 1 && price > trailPrice) trailPrice = price;
+      if (position === -1 && price < trailPrice) trailPrice = price;
+      
+      const trailDist = entryPrice * 0.01; // 1% trail
+      if (position === 1 && price < trailPrice - trailDist) {
+        log(`[TRAIL STOP] Closed Long @ ${fmt(price)}`);
+        balance += (price - entryPrice) / entryPrice * positionSize;
+        position = 0; currentAction = 'HOLD';
+      }
+      if (position === -1 && price > trailPrice + trailDist) {
+        log(`[TRAIL STOP] Closed Short @ ${fmt(price)}`);
+        balance += (entryPrice - price) / entryPrice * positionSize;
+        position = 0; currentAction = 'HOLD';
+      }
+    }
+    
+    // Liquidation Check
     let unrealizedPnl = 0;
     if (position === 1) {
       unrealizedPnl = (price - entryPrice) / entryPrice * positionSize;
-      if (price <= liqPrice) liquidate();
+      if (price <= liqPrice) { liquidate(); return; }
     }
     if (position === -1) {
       unrealizedPnl = (entryPrice - price) / entryPrice * positionSize;
-      if (price >= liqPrice) liquidate();
+      if (price >= liqPrice) { liquidate(); return; }
     }
     
     let currentEquity = balance + unrealizedPnl;
+    if(currentEquity <= 0) { liquidate(); return; }
+    
     equityHistory.push(currentEquity);
     if(equityHistory.length > 100) equityHistory.shift();
     
-    // UI Updates
+    // UI UPDATES
     $('#term-conf').textContent = conf.toFixed(0)+'%';
     $('#brain-conf').textContent = conf.toFixed(0)+'%';
-    $('#brain-agree').textContent = Math.max(buyVotes, sellVotes)+'/1000';
+    $('#brain-agree').textContent = Math.max(buyVotes, sellVotes)+'/5000';
     
-    const buyPct = (buyVotes/10), sellPct = (sellVotes/10), holdPct = (holdVotes/10);
+    const buyPct = (buyVotes/50), sellPct = (sellVotes/50), holdPct = (holdVotes/50);
     const barHtml = `<div class="b-buy" style="width:${buyPct}%"></div><div class="b-hold" style="width:${holdPct}%"></div><div class="b-sell" style="width:${sellPct}%"></div>`;
     $('#term-bar').innerHTML = barHtml;
     $('#brain-bar').innerHTML = barHtml;
     
-    $('#term-action').textContent = action;
-    $('#term-action').className = action;
-    $('#brain-action').textContent = action;
-    $('#brain-action').className = action;
+    $('#term-action').textContent = currentAction;
+    $('#term-action').className = currentAction;
+    $('#brain-action').textContent = currentAction;
+    $('#brain-action').className = currentAction;
     
-    // Portfolio UI
     $('#pf-balance').textContent = '$' + balance.toFixed(2);
     $('#pf-equity').textContent = '$' + currentEquity.toFixed(2);
-    
     const pnlEl = $('#pf-pnl');
     pnlEl.textContent = (unrealizedPnl>=0?'+':'') + '$' + unrealizedPnl.toFixed(2);
     pnlEl.className = unrealizedPnl >= 0 ? 'good' : 'bad';
-    
-    $('#pf-pos').textContent = position === 1 ? 'LONG 20x' : position === -1 ? 'SHORT 20x' : 'FLAT';
+    $('#pf-pos').textContent = position === 1 ? 'LONG' : position === -1 ? 'SHORT' : 'FLAT';
     $('#pf-pos').className = position === 1 ? 'good' : position === -1 ? 'bad' : 'mid';
     $('#pf-entry').textContent = position !== 0 ? fmt(entryPrice) : '—';
     $('#pf-liq').textContent = position !== 0 ? fmt(liqPrice) : '—';
-    
-    const marginRatio = position !== 0 ? (Math.abs(price - entryPrice) / entryPrice * LEVERAGE * 100) : 0;
-    $('#pf-margin').textContent = marginRatio.toFixed(1) + '%';
-    $('#pf-margin').className = marginRatio > 80 ? 'bad' : marginRatio > 50 ? 'mid' : 'good';
     
     if($('#pane-portfolio').classList.contains('on')) renderEquity();
   }
 };
 
-function closePosition(price) {
-  if (position === 1) balance += (price - entryPrice) / entryPrice * positionSize;
-  if (position === -1) balance += (entryPrice - price) / entryPrice * positionSize;
-  position = 0;
-}
+/* ---------- MATRIX CANVAS RENDERER ---------- */
+const matCv = $('#matrix-canvas'), matCtx = matCv.getContext('2d');
+let matW = matCv.clientWidth, matH = matCv.clientHeight;
+new ResizeObserver(() => {
+  matW = matCv.clientWidth; matH = matCv.clientHeight;
+  matCv.width = matW * 2; matCv.height = matH * 2;
+  matCtx.scale(2,2);
+}).observe($('#pane-matrix'));
 
-function liquidate() {
-  isDead = true;
-  balance = 0;
-  $('#overlay').style.display = 'flex';
-  log('!!! ACCOUNT LIQUIDATED !!!');
-  if(navigator.vibrate) navigator.vibrate([500,200,500,200,500]);
-}
-
-function flashScreen(color) {
-  const el = document.body;
-  el.style.boxShadow = `inset 0 0 50px ${color}`;
-  setTimeout(() => el.style.boxShadow = 'none', 300);
+function renderMatrix(states) {
+  if(!$('#pane-matrix').classList.contains('on')) return;
+  matCtx.fillStyle = '#000';
+  matCtx.fillRect(0,0,matW,matH);
+  
+  const cols = 50;
+  const rows = 100;
+  const cw = matW / cols;
+  const ch = matH / rows;
+  
+  for(let i=0; i<5000; i++) {
+    const x = (i % cols) * cw;
+    const y = Math.floor(i / cols) * ch;
+    const state = states[i];
+    
+    if(state === 1) matCtx.fillStyle = '#00ff9c';
+    else if(state === 2) matCtx.fillStyle = '#ff2e4d';
+    else matCtx.fillStyle = '#111';
+    
+    matCtx.fillRect(x, y, cw-0.5, ch-0.5);
+  }
 }
 
 /* ---------- EQUITY CHART ---------- */
@@ -510,15 +550,15 @@ function renderEquity() {
   eqCtx.clearRect(0,0,W,H);
   
   const min = Math.min(...equityHistory, 0);
-  const max = Math.max(...equityHistory, START_BAL);
+  const max = Math.max(...equityHistory, 10000);
   const range = max - min || 1;
   
   eqCtx.strokeStyle = 'rgba(255,176,0,.3)'; eqCtx.setLineDash([2,2]);
-  eqCtx.beginPath(); eqCtx.moveTo(0, H - ((START_BAL-min)/range)*H); eqCtx.lineTo(W, H - ((START_BAL-min)/range)*H); eqCtx.stroke();
+  eqCtx.beginPath(); eqCtx.moveTo(0, H - ((10000-min)/range)*H); eqCtx.lineTo(W, H - ((10000-min)/range)*H); eqCtx.stroke();
   eqCtx.setLineDash([]);
   
   const currentEq = equityHistory[equityHistory.length-1];
-  eqCtx.strokeStyle = currentEq >= START_BAL ? '#00ff9c' : '#ff2e4d';
+  eqCtx.strokeStyle = currentEq >= 10000 ? '#00ff9c' : '#ff2e4d';
   eqCtx.lineWidth = 2;
   eqCtx.beginPath();
   equityHistory.forEach((v,i) => {
@@ -529,11 +569,13 @@ function renderEquity() {
   eqCtx.stroke();
 }
 
-/* ---------- MATRIX UI ---------- */
-const grid = $('#agent-grid');
-for(let i=0; i<1000; i++){
-  const d = document.createElement('div');
-  d.className = 'agent-dot'; d.id = 'dot-'+i; grid.appendChild(d);
+/* ---------- LIQUIDATION ---------- */
+function liquidate() {
+  isDead = true;
+  balance = 0;
+  $('#overlay').style.display = 'flex';
+  log('!!! FATAL: ACCOUNT LIQUIDATED !!!');
+  if(navigator.vibrate) navigator.vibrate([500,200,500,200,1000]);
 }
 
 /* ---------- BRAIN CANVAS ---------- */
@@ -542,16 +584,16 @@ let brainAnimId;
 function drawBrain() {
   const W = bCanvas.clientWidth, H = bCanvas.clientHeight;
   bCtx.fillStyle = '#000'; bCtx.fillRect(0,0,W,H);
-  if(!currentWeights) return;
+  if(!window.currentWeights) return;
   
   const inX = W * 0.15, hidX = W * 0.5, outX = W * 0.85;
-  const inY = [H*0.15, H*0.28, H*0.42, H*0.56, H*0.7, H*0.85]; // 6 inputs
+  const inY = [H*0.15, H*0.28, H*0.42, H*0.56, H*0.7, H*0.85]; 
   const hidY = [H*0.3, H*0.5, H*0.7];
   const outY = [H*0.3, H*0.5, H*0.7];
   
   bCtx.lineWidth = 1;
   for(let i=0; i<6; i++) for(let h=0; h<3; h++) {
-    const w = currentWeights.w1[i][h];
+    const w = window.currentWeights.w1[i][h];
     if(Math.abs(w) < 0.1) continue;
     bCtx.beginPath(); bCtx.moveTo(inX, inY[i]); bCtx.lineTo(hidX, hidY[h]);
     bCtx.strokeStyle = w > 0 ? `rgba(0,255,156,${Math.min(1,Math.abs(w))})` : `rgba(255,46,77,${Math.min(1,Math.abs(w))})`;
@@ -559,7 +601,7 @@ function drawBrain() {
   }
   
   for(let h=0; h<3; h++) for(let o=0; o<3; o++) {
-    const w = currentWeights.w2[h];
+    const w = window.currentWeights.w2[h];
     bCtx.beginPath(); bCtx.moveTo(hidX, hidY[h]); bCtx.lineTo(outX, outY[o]);
     bCtx.strokeStyle = w > 0 ? `rgba(0,255,156,${Math.min(1,Math.abs(w))})` : `rgba(255,46,77,${Math.min(1,Math.abs(w))})`;
     bCtx.lineWidth = Math.abs(w) * 3; bCtx.stroke();
@@ -574,14 +616,13 @@ function drawBrain() {
   };
   
   const inputs = ['RSI', 'EMA', 'MACD', 'CVD', 'VOL', 'OBI'];
-  inY.forEach((y, i) => drawNode(inX, y, currentInputs[i], inputs[i]));
+  inY.forEach((y, i) => drawNode(inX, y, window.currentInputs[i], inputs[i]));
   hidY.forEach((y, i) => drawNode(hidX, y, 0.5, ''));
   drawNode(outX, outY[0], currentAction === 'BUY' ? 1 : 0, 'BUY');
   drawNode(outX, outY[1], currentAction === 'HOLD' ? 1 : 0, 'HOLD');
   drawNode(outX, outY[2], currentAction === 'SELL' ? 1 : 0, 'SELL');
   brainAnimId = requestAnimationFrame(drawBrain);
 }
-
 new ResizeObserver(() => {
   const dpr = Math.min(devicePixelRatio||1, 2);
   bCanvas.width = bCanvas.clientWidth * dpr; bCanvas.height = bCanvas.clientHeight * dpr;
@@ -597,43 +638,52 @@ function renderChart(){
   if(!candles.length) return;
   const W=cv.clientWidth,H=cv.clientHeight;
   ctx.clearRect(0,0,W,H);
-  const padL=4,padR=48,padT=6,padB=4;
+  const padL=4,padR=44,padT=4,padB=2;
   const cw=W-padL-padR, chTotal=H-padT-padB;
   const priceH=chTotal*0.8, volH=chTotal*0.2, volY=padT+priceH;
-  const view=candles.slice(-80), n=view.length;
+  const view=candles.slice(-60), n=view.length;
   const hi=Math.max(...view.map(c=>c.h)), lo=Math.min(...view.map(c=>c.l));
   const range=(hi-lo)||1;
   const y=v=>padT+priceH-((v-lo)/range)*priceH;
   const bw=cw/n, xOf=i=>padL+i*bw+bw/2;
 
-  ctx.strokeStyle='rgba(0,255,156,.07)';ctx.lineWidth=1;
-  ctx.font='9px ui-monospace,monospace';ctx.textAlign='left';
-  for(let g=0;g<=4;g++){const yy=padT+priceH*g/4;ctx.beginPath();ctx.moveTo(padL,yy);ctx.lineTo(padL+cw,yy);ctx.stroke();ctx.fillStyle='rgba(0,255,156,.55)';ctx.fillText(fmt(hi-range*g/4),padL+cw+5,yy+3);}
+  ctx.strokeStyle='rgba(0,255,156,.05)';ctx.lineWidth=1;
+  ctx.font='8px ui-monospace,monospace';ctx.textAlign='left';
+  for(let g=0;g<=3;g++){const yy=padT+priceH*g/3;ctx.beginPath();ctx.moveTo(padL,yy);ctx.lineTo(padL+cw,yy);ctx.stroke();ctx.fillStyle='rgba(0,255,156,.55)';ctx.fillText(fmt(hi-range*g/3),padL+cw+4,yy+3);}
   
   const vmax=Math.max(...view.map(c=>c.v))||1;
   view.forEach((c,i)=>{
     const x=xOf(i),up=c.c>=c.o;
-    ctx.fillStyle=up?'rgba(0,255,156,.22)':'rgba(255,46,77,.22)';
+    ctx.fillStyle=up?'rgba(0,255,156,.2)':'rgba(255,46,77,.2)';
     ctx.fillRect(padL+i*bw+1,volY+volH-(c.v/vmax)*volH,Math.max(1,bw-2),(c.v/vmax)*volH);
     ctx.strokeStyle=up?'#00ff9c':'#ff2e4d';ctx.fillStyle=up?'#00ff9c':'#ff2e4d';ctx.lineWidth=1;
     ctx.beginPath();ctx.moveTo(x,y(c.h));ctx.lineTo(x,y(c.l));ctx.stroke();
-    const w=Math.max(1,bw*0.62),y1=y(Math.max(c.o,c.c)),y2=y(Math.min(c.o,c.c));
+    const w=Math.max(1,bw*0.6),y1=y(Math.max(c.o,c.c)),y2=y(Math.min(c.o,c.c));
     ctx.fillRect(x-w/2,y1,w,Math.max(1,y2-y1));
   });
   
   const lastP=view[n-1].c,ly=y(lastP);
-  ctx.fillStyle='#00ff9c';ctx.fillRect(padL+cw+1,ly-7,padR-2,14);
-  ctx.fillStyle='#000';ctx.font='bold 9px ui-monospace,monospace';ctx.fillText(fmt(lastP),padL+cw+4,ly+3.5);
+  ctx.fillStyle='#00ff9c';ctx.fillRect(padL+cw+1,ly-6,padR-2,12);
+  ctx.fillStyle='#000';ctx.font='bold 8px ui-monospace,monospace';ctx.fillText(fmt(lastP),padL+cw+3,ly+3);
 }
 
 /* ---------- FETCH & WS ---------- */
 function fmt(v){if(v==null||!isFinite(v))return'—';const a=Math.abs(v);if(a>=1000)return v.toLocaleString('en-US',{maximumFractionDigits:2});if(a>=100)return v.toFixed(2);if(a>=1)return v.toFixed(3);if(a>=0.01)return v.toFixed(5);return v.toFixed(7);}
 
 let currentOBI = 0.5;
+async function fetchOBI() {
+  try {
+    const r = await fetch(CFG.depth(symbol)).then(r=>r.json());
+    let bidV = 0, askV = 0;
+    r.bids.forEach(b => bidV += +b[1]);
+    r.asks.forEach(a => askV += +a[1]);
+    return bidV / (bidV + askV);
+  } catch(e) { return 0.5; }
+}
 
 async function load(){
   try {
-    log(`Loading ${symbol} ${interval}...`);
+    log(`SYNC ${symbol}...`);
     const r = await fetch(CFG.rest(symbol, interval)).then(r=>r.json());
     candles = r.map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5],tbv:+k[9]}));
     currentOBI = await fetchOBI();
@@ -646,7 +696,7 @@ async function load(){
 function connect(){
   try{ws&&ws.close();}catch(_){}
   ws = new WebSocket(CFG.ws(symbol, interval));
-  ws.onopen = () => log('SOCKET live.');
+  ws.onopen = () => log('SOCKET: BYPASS SECURED.');
   ws.onmessage = async e => {
     const k = JSON.parse(e.data).k;
     const c = {t:+k.t,o:+k.o,h:+k.h,l:+k.l,c:+k.c,v:+k.v,tbv:+k.V};
@@ -657,14 +707,13 @@ function connect(){
       if(candles.length>CFG.limit) candles.shift();
     }
     
-    // Poll OBI every tick (throttled)
     if(Math.random() < 0.2) currentOBI = await fetchOBI();
     
     worker.postMessage({ cmd: 'tick', data: candles, obi: currentOBI });
     renderChart();
   };
   ws.onclose = () => {
-    log('Socket lost. Fallback active.');
+    log('SOCKET LOST. REROUTING...');
     setInterval(async () => {
       try {
         const r = await fetch(CFG.rest(symbol, interval)).then(r=>r.json());
@@ -702,6 +751,24 @@ $('#sniper-btn').onclick = () => {
   $('#sniper-btn').classList.toggle('on', sniperMode);
 };
 
+$('#lev-btn').onclick = () => {
+  leverage = leverage === 20 ? 100 : 20;
+  $('#lev-btn').innerHTML = `LEVERAGE: <span style="float:right">${leverage}x</span>`;
+  $('#lev-btn').classList.toggle('on', leverage === 100);
+};
+
+$('#comp-btn').onclick = () => {
+  autoCompound = !autoCompound;
+  $('#comp-btn').innerHTML = `AUTO-COMPOUND: <span style="float:right">${autoCompound ? 'ON' : 'OFF'}</span>`;
+  $('#comp-btn').classList.toggle('on', autoCompound);
+};
+
+$('#trail-btn').onclick = () => {
+  trailingStop = !trailingStop;
+  $('#trail-btn').innerHTML = `TRAILING STOP: <span style="float:right">${trailingStop ? 'ON' : 'OFF'}</span>`;
+  $('#trail-btn').classList.toggle('on', trailingStop);
+};
+
 function buildChips(){
   const sc=$('#symbols');sc.innerHTML='';
   CFG.symbols.forEach(s=>{
@@ -722,11 +789,11 @@ function buildChips(){
 }
 
 const BOOT=[
-  'OVERLORD-X v3.0',
-  'init 20x margin engine ....... OK',
-  'mount OBI scanner ............ OK',
-  'arm neural swarm ............. OK',
-  '> RISK PROTOCOL: MAXIMUM'
+  'BLACKHAT OS v4.0 — exploit',
+  'injecting 5000 agents ....... OK',
+  'mounting margin engine ...... OK',
+  'arm 100x leverage ........... STANDBY',
+  '> SYSTEM COMPROMISED'
 ];
 function boot(){
   const el=$('#bootlog');let out='',li=0,ci=0;
@@ -737,7 +804,7 @@ function boot(){
     else{out+='\n';li++;ci=0;el.textContent=out;setTimeout(step,110);}
   }
   step();
-}l
+}
 
 buildChips();
 sizeCanvas();
