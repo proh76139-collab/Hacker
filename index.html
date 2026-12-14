@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,13 +7,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#000000">
-<title>HYDRA // BLACKHAT</title>
+<title>HYDRA // OMEGA</title>
 <style>
 :root{--g:#00ff9c;--gd:#00ff9c33;--a:#ffb000;--r:#ff2e4d;--b:#5aa9ff;--bg:#000;--pnl:#020504}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--g);font:11px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-x:hidden;overflow-y:hidden}
 body{height:100dvh;padding:calc(env(safe-area-inset-top) + 4px) 6px calc(env(safe-area-inset-bottom) + 4px);display:flex;flex-direction:column;gap:4px;position:relative}
-#matrix-rain{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;opacity:0.15}
+#matrix-rain{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;opacity:0.1}
 body::after{content:"";position:fixed;inset:0;z-index:998;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,255,156,.03) 0 1px,transparent 1px 3px);opacity:.8;mix-blend-mode:screen}
 header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px solid var(--gd);padding-bottom:4px}
 .brand{font-weight:900;letter-spacing:.2em;font-size:14px;color:var(--g);text-shadow:0 0 10px var(--g);position:relative}
@@ -65,9 +66,9 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
 .grid span{display:block;font-size:8px;opacity:.55;letter-spacing:.1em;margin-bottom:1px}
 .grid b{font-size:11px}
 
-#log{height:70px;overflow:auto;border:1px solid var(--gd);background:#020504;padding:4px;font-size:8.5px;line-height:1.4;border-radius:2px;margin-top:auto}
+#log{height:80px;overflow:auto;border:1px solid var(--gd);background:#020504;padding:4px;font-size:8.5px;line-height:1.4;border-radius:2px;margin-top:auto}
 #log div{opacity:.85;margin-bottom:1px}
-#log div::before{content:"root@blackhat:~# ";color:var(--a);opacity:.7}
+#log div::before{content:"root@omega:~# ";color:var(--a);opacity:.7}
 
 #overlay{position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;color:var(--r);font-weight:900;text-align:center;border:5px solid var(--r);animation:flashRed 1s infinite}
 @keyframes flashRed{0%,100%{border-color:var(--r);box-shadow:inset 0 0 50px var(--r)}50%{border-color:#500;box-shadow:inset 0 0 100px #500}}
@@ -81,16 +82,16 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
 <canvas id="matrix-rain"></canvas>
 
 <div id="overlay">
-  <div style="font-size:40px;letter-spacing:5px;text-shadow:0 0 20px var(--r)">SYSTEM HALTED</div>
-  <div style="font-size:14px;margin-top:10px;color:#fff">ACCOUNT LIQUIDATED.</div>
-  <div style="font-size:12px;margin-top:5px;color:var(--r)">LEVERAGE EXCEEDED THRESHOLD.</div>
-  <button onclick="location.reload()" style="margin-top:20px;background:var(--r);color:#000;border:none;padding:10px 20px;font-weight:bold;border-radius:2px">REBOOT MATRIX</button>
+  <div style="font-size:40px;letter-spacing:5px;text-shadow:0 0 20px var(--r)">FATAL ERROR</div>
+  <div style="font-size:14px;margin-top:10px;color:#fff">MARGIN CALL. LIQUIDATED.</div>
+  <div style="font-size:12px;margin-top:5px;color:var(--r)">THE HOUSE ALWAYS WINS.</div>
+  <button onclick="location.reload()" style="margin-top:20px;background:var(--r);color:#000;border:none;padding:10px 20px;font-weight:bold;border-radius:2px">REBOOT SYSTEM</button>
 </div>
 
 <div id="boot"><pre id="bootlog"></pre></div>
 
 <header>
-  <div class="brand" data-text="HYDRA//BH">HYDRA//BH</div>
+  <div class="brand" data-text="HYDRA//OMEGA">HYDRA//OMEGA</div>
   <div class="hdr-r">
     <button class="tgl" id="sniper-btn">SNIPER</button>
     <span id="sys-status">BOOT</span>
@@ -131,7 +132,7 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
 <!-- BRAIN -->
 <section class="pane" id="pane-brain">
   <div class="panel">
-    <div class="phead"><span>NEURAL CORE (BEST AGENT)</span><b id="brain-meta">FIT: 0</b></div>
+    <div class="phead"><span>NEURAL NET (TOP AGENT)</span><b id="brain-meta">FIT: 0</b></div>
     <canvas id="brain-canvas"></canvas>
     <div class="brain-top">
       <div id="brain-action" class="HOLD">HOLD</div>
@@ -162,9 +163,9 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
       <div><span>EQUITY</span><b id="pf-equity" class="good">$10,000</b></div>
       <div><span>UNREALIZED</span><b id="pf-pnl" class="good">$0.00</b></div>
       <div><span>POSITION</span><b id="pf-pos" class="mid">FLAT</b></div>
-      <div><span>ENTRY</span><b id="pf-entry">—</b></div>
+      <div><span>STREAK</span><b id="pf-streak" class="mid">0</b></div>
       <div><span>LIQ PRICE</span><b id="pf-liq" class="bad">—</b></div>
-      <div><span>TRAILING</span><b id="pf-trail" class="mid">OFF</b></div>
+      <div><span>RISK</span><b id="pf-risk" class="good">LOW</b></div>
     </div>
     <div style="position:relative;height:100px;border:1px solid var(--gd);border-radius:2px;overflow:hidden;margin-top:6px;background:#020504">
       <canvas id="equity-chart"></canvas>
@@ -178,11 +179,10 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
     <div class="phead" style="color:var(--r)"><span>EXPLOIT PROTOCOLS</span><b>DANGER</b></div>
     <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
       <button class="tgl danger" id="lev-btn" style="padding:8px;font-size:11px;text-align:left;">LEVERAGE: <span style="float:right">20x</span></button>
-      <button class="tgl danger" id="comp-btn" style="padding:8px;font-size:11px;text-align:left;">AUTO-COMPOUND: <span style="float:right">OFF</span></button>
-      <button class="tgl danger" id="trail-btn" style="padding:8px;font-size:11px;text-align:left;">TRAILING STOP: <span style="float:right">OFF</span></button>
+      <button class="tgl danger" id="mart-btn" style="padding:8px;font-size:11px;text-align:left;">MARTINGALE: <span style="float:right">OFF</span></button>
     </div>
     <div style="font-size:9px;opacity:.6;margin-top:10px;line-height:1.4;color:var(--r)">
-      WARNING: 100x leverage causes immediate liquidation on 1% adverse move. Auto-compound risks entire balance on every trade.
+      WARNING: Martingale doubles position size on every loss. 5 consecutive losses at 200x leverage will result in immediate account termination.
     </div>
   </div>
 </section>
@@ -193,7 +193,7 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 
-// --- WORKER SOURCE (5000 AGENTS) ---
+// --- WORKER SOURCE (OMEGA ARCHITECTURE) ---
 const workerCode = `
 let agents = [];
 let candles = [];
@@ -204,15 +204,28 @@ let lastEvalCandle = 0;
 function tanh(x) { return Math.tanh(x); }
 
 function forward(agent, inputs) {
-  let hidden = [0,0,0];
-  for(let h=0; h<3; h++) {
-    let sum = agent.bias1[h];
-    for(let i=0; i<6; i++) sum += inputs[i] * agent.w1[i][h];
-    hidden[h] = tanh(sum);
+  let h1 = [0,0,0,0];
+  for(let h=0; h<4; h++) {
+    let sum = agent.b1[h];
+    for(let i=0; i<10; i++) sum += inputs[i] * agent.w1[i][h];
+    h1[h] = tanh(sum);
   }
-  let out = agent.bias2;
-  for(let h=0; h<3; h++) out += hidden[h] * agent.w2[h];
-  return tanh(out); 
+  let h2 = [0,0,0,0];
+  for(let h=0; h<4; h++) {
+    let sum = agent.b2[h];
+    for(let i=0; i<4; i++) sum += h1[i] * agent.w2[i][h];
+    h2[h] = tanh(sum);
+  }
+  let out = [0,0,0];
+  for(let o=0; o<3; o++) {
+    let sum = agent.b3[o];
+    for(let i=0; i<4; i++) sum += h2[i] * agent.w3[i][o];
+    out[o] = sum;
+  }
+  
+  if (out[0] > out[1] && out[0] > out[2]) return 1;
+  if (out[2] > out[1] && out[2] > out[0]) return -1;
+  return 0;
 }
 
 function initAgents() {
@@ -220,11 +233,13 @@ function initAgents() {
   for(let i=0; i<5000; i++) {
     agents.push({
       id: i,
-      w1: Array(6).fill(0).map(()=>Array(3).fill(0).map(()=>Math.random()*2-1)),
-      w2: Array(3).fill(0).map(()=>Math.random()*2-1),
-      bias1: Array(3).fill(0).map(()=>Math.random()*2-1),
-      bias2: Math.random()*2-1,
-      fitness: 0,
+      w1: Array(10).fill(0).map(()=>Array(4).fill(0).map(()=>Math.random()*2-1)),
+      w2: Array(4).fill(0).map(()=>Array(4).fill(0).map(()=>Math.random()*2-1)),
+      w3: Array(4).fill(0).map(()=>Array(3).fill(0).map(()=>Math.random()*2-1)),
+      b1: Array(4).fill(0).map(()=>Math.random()*2-1),
+      b2: Array(4).fill(0).map(()=>Math.random()*2-1),
+      b3: Array(3).fill(0).map(()=>Math.random()*2-1),
+      fitness: 0.1,
       lastPrediction: 0
     });
   }
@@ -235,38 +250,38 @@ function evolve() {
   agents.sort((a,b) => b.fitness - a.fitness);
   const elite = agents.slice(0, 500);
   const newAgents = [];
-  for(let i=0; i<500; i++) { elite[i].fitness = 0; newAgents.push(elite[i]); }
+  
+  for(let i=0; i<500; i++) { 
+    elite[i].fitness = 0.1; 
+    newAgents.push(elite[i]); 
+  }
+  
   for(let i=500; i<5000; i++) {
     const p1 = elite[Math.floor(Math.random()*500)];
     const p2 = elite[Math.floor(Math.random()*500)];
+    
     const child = {
       id: i,
       w1: p1.w1.map((row, r) => row.map((val, c) => Math.random() > 0.5 ? p1.w1[r][c] : p2.w1[r][c])),
-      w2: p1.w2.map((val, c) => Math.random() > 0.5 ? p1.w2[c] : p2.w2[c]),
-      bias1: p1.bias1.map((val, c) => Math.random() > 0.5 ? p1.bias1[c] : p2.bias1[c]),
-      bias2: Math.random() > 0.5 ? p1.bias2 : p2.bias2,
-      fitness: 0, lastPrediction: 0
+      w2: p1.w2.map((row, r) => row.map((val, c) => Math.random() > 0.5 ? p1.w2[r][c] : p2.w2[r][c])),
+      w3: p1.w3.map((row, r) => row.map((val, c) => Math.random() > 0.5 ? p1.w3[r][c] : p2.w3[r][c])),
+      b1: p1.b1.map((val, c) => Math.random() > 0.5 ? p1.b1[c] : p2.b1[c]),
+      b2: p1.b2.map((val, c) => Math.random() > 0.5 ? p1.b2[c] : p2.b2[c]),
+      b3: p1.b3.map((val, c) => Math.random() > 0.5 ? p1.b3[c] : p2.b3[c]),
+      fitness: 0.1, lastPrediction: 0
     };
-    const mut = 0.1;
-    for(let r=0; r<6; r++) for(let c=0; c<3; c++) if(Math.random() < mut) child.w1[r][c] += (Math.random()*2-1) * 0.5;
-    for(let c=0; c<3; c++) {
-      if(Math.random() < mut) child.w2[c] += (Math.random()*2-1) * 0.5;
-      if(Math.random() < mut) child.bias1[c] += (Math.random()*2-1) * 0.5;
-    }
-    if(Math.random() < mut) child.bias2 += (Math.random()*2-1) * 0.5;
+    
+    const mut = 0.15;
+    for(let r=0; r<10; r++) for(let c=0; c<4; c++) if(Math.random() < mut) child.w1[r][c] += (Math.random()*2-1) * 0.5;
+    for(let r=0; r<4; r++) for(let c=0; c<4; c++) if(Math.random() < mut) child.w2[r][c] += (Math.random()*2-1) * 0.5;
+    for(let r=0; r<4; r++) for(let c=0; c<3; c++) if(Math.random() < mut) child.w3[r][c] += (Math.random()*2-1) * 0.5;
+    
     newAgents.push(child);
   }
   agents = newAgents;
   generation++;
 }
 
-function calcEMA(vals, p) {
-  const out = new Array(vals.length).fill(0);
-  const k = 2/(p+1);
-  let e = vals[0];
-  for(let i=0; i<vals.length; i++){ e = vals[i]*k + e*(1-k); out[i] = e; }
-  return out;
-}
 function calcRSI(vals, p) {
   const out = new Array(vals.length).fill(50);
   let g=0,l=0;
@@ -281,6 +296,14 @@ function calcRSI(vals, p) {
   return out;
 }
 
+function calcEMA(vals, p) {
+  const out = new Array(vals.length).fill(0);
+  const k = 2/(p+1);
+  let e = vals[0];
+  for(let i=0; i<vals.length; i++){ e = vals[i]*k + e*(1-k); out[i] = e; }
+  return out;
+}
+
 function processCandles(cs, obi) {
   candles = cs;
   if(candles.length < 50) return;
@@ -288,29 +311,41 @@ function processCandles(cs, obi) {
   const p = candles[n].c;
   
   const closes = candles.map(c=>c.c);
-  if(!ind.ema20) ind.ema20 = calcEMA(closes, 20);
-  if(!ind.ema50) ind.ema50 = calcEMA(closes, 50);
-  if(!ind.rsi14) ind.rsi14 = calcRSI(closes, 14);
+  if(!ind.rsi) ind.rsi = calcRSI(closes, 14);
+  if(!ind.e20) ind.e20 = calcEMA(closes, 20);
+  if(!ind.e50) ind.e50 = calcEMA(closes, 50);
+  
+  let trueRanges = [];
+  for(let i=1; i<=n; i++){
+    trueRanges.push(Math.max(candles[i].h-candles[i].l, Math.abs(candles[i].h-candles[i-1].c), Math.abs(candles[i].l-candles[i-1].c)));
+  }
+  let atr = trueRanges.slice(-14).reduce((a,b)=>a+b,0)/14;
+  
+  // Inputs
+  let rsi = (ind.rsi[n] - 50) / 50;
+  let emaDiff = (ind.e20[n] - ind.e50[n]) / p;
+  let cvd = (candles[n].tbv/candles[n].v)*2 - 1 || 0;
+  let vol = Math.min(1, candles[n].v / 1000);
+  let macd = (candles[n].c - ind.e20[n]) / p;
+  let atrNorm = Math.min(1, atr / (p*0.01));
+  let bbPos = (p - (ind.e20[n] - atr*2)) / (atr*4 || 1);
+  let roc = (p - closes[n-10]) / closes[n-10];
+  let stoch = (rsi + 1) / 2;
+  
+  let inputs = [rsi, emaDiff, macd, cvd, vol, obi, atrNorm, bbPos, roc, stoch];
   
   if (lastEvalCandle !== candles[n].t) {
     const actualMove = candles[n].c - candles[n].o;
     for(let a of agents) {
-      if (a.lastPrediction > 0.2 && actualMove > 0) a.fitness += 1;
-      if (a.lastPrediction < -0.2 && actualMove < 0) a.fitness += 1;
+      if (a.lastPrediction === 1 && actualMove > 0) a.fitness += 1;
+      if (a.lastPrediction === -1 && actualMove < 0) a.fitness += 1;
     }
     lastEvalCandle = candles[n].t;
     if (candles[n].t % 3 === 0) evolve(); 
   }
   
-  let rsi = (ind.rsi14[n] - 50) / 50;
-  let emaDiff = (ind.ema20[n] - ind.ema50[n]) / p;
-  let cvd = (candles[n].tbv/candles[n].v)*2 - 1 || 0;
-  let vol = Math.min(1, candles[n].v / 1000);
-  let macd = (candles[n].c - ind.ema20[n]) / p;
-  
-  let inputs = [rsi, emaDiff, macd, cvd, vol, obi];
-  
   let buyVotes = 0, sellVotes = 0, holdVotes = 0;
+  let buyWeight = 0, sellWeight = 0, totalWeight = 0;
   const states = new Uint8Array(5000);
   let bestAgent = agents[0];
   
@@ -319,15 +354,17 @@ function processCandles(cs, obi) {
     let pred = forward(a, inputs);
     a.lastPrediction = pred;
     
-    if (pred > 0.15) { buyVotes++; states[i] = 1; }
-    else if (pred < -0.15) { sellVotes++; states[i] = 2; }
+    totalWeight += a.fitness;
+    
+    if (pred === 1) { buyVotes++; buyWeight += a.fitness; states[i] = 1; }
+    else if (pred === -1) { sellVotes++; sellWeight += a.fitness; states[i] = 2; }
     else { holdVotes++; states[i] = 0; }
     
     if (a.fitness > bestAgent.fitness) bestAgent = a;
   }
   
   self.postMessage({ 
-    type: 'tick', buyVotes, sellVotes, holdVotes, price: p, 
+    type: 'tick', buyVotes, sellVotes, holdVotes, price: p, buyWeight, sellWeight, totalWeight,
     states: states, gen: generation, bestAgent, inputs 
   });
 }
@@ -357,9 +394,8 @@ let sniperMode = false;
 
 // PORTFOLIO ENGINE
 let leverage = 20;
-let autoCompound = false;
-let trailingStop = false;
-let trailPrice = 0;
+let martingale = false;
+let lossStreak = 0;
 
 let balance = 10000;
 let position = 0; 
@@ -389,77 +425,90 @@ setInterval(() => {
   }
 }, 50);
 
+// FAKE HACKER LOGS
+const HACK_LOGS = [
+  "Bypassing API rate limits...",
+  "Injecting liquidity into order book...",
+  "Spoofing MAC address...",
+  "Exploiting latency arbitrage...",
+  "Extracting alpha from noise...",
+  "Rerouting through TOR nodes...",
+  "Cracking exchange signature...",
+  "Siphoning taker volume..."
+];
+setInterval(() => {
+  if(Math.random() > 0.7) log(HACK_LOGS[Math.floor(Math.random()*HACK_LOGS.length)]);
+}, 4000);
+
 /* ---------- WORKER MSG ---------- */
 worker.onmessage = async function(e) {
   if(isDead) return;
-  const { type, buyVotes, sellVotes, holdVotes, price, states, gen, bestAgent, inputs } = e.data;
+  const { type, buyVotes, sellVotes, holdVotes, price, buyWeight, sellWeight, totalWeight, states, gen, bestAgent, inputs } = e.data;
   
   if (type === 'agents_init') {
-    log(`BLACKHAT OS: ${e.data.count} neural nets injected.`);
+    log(`OMEGA CORE: ${e.data.count} nets online.`);
     $('#sys-status').textContent = 'LIVE';
   }
   
   if (type === 'tick') {
     $('#price').textContent = fmt(price);
     $('#term-lev').textContent = leverage + 'x';
-    $('#pf-trail').textContent = trailingStop ? 'ON' : 'OFF';
     
     // Render Canvas Matrix (5000 dots)
     renderMatrix(states);
     
     if(bestAgent) {
-      window.currentWeights = { w1: bestAgent.w1, w2: bestAgent.w2 };
+      window.currentWeights = { w1: bestAgent.w1, w2: bestAgent.w2, w3: bestAgent.w3 };
       window.currentInputs = inputs;
     }
     
-    // Consensus Logic
+    // Weighted Consensus Logic
     let action = 'HOLD';
     let conf = 0;
-    const reqVotes = sniperMode ? 4000 : 3000; // 80% or 60% of 5000
     
-    if (buyVotes >= reqVotes) { action = 'BUY'; conf = (buyVotes/50); }
-    else if (sellVotes >= reqVotes) { action = 'SELL'; conf = (sellVotes/50); }
+    const buyConf = totalWeight > 0 ? (buyWeight / totalWeight) : 0;
+    const sellConf = totalWeight > 0 ? (sellWeight / totalWeight) : 0;
+    const reqConf = sniperMode ? 0.85 : 0.65;
+    
+    if (buyConf >= reqConf) { action = 'BUY'; conf = buyConf * 100; }
+    else if (sellConf >= reqConf) { action = 'SELL'; conf = sellConf * 100; }
     
     // Trade Execution
     if (action !== currentAction && action !== 'HOLD') {
       // Close previous
-      if (position === 1) { balance += (price - entryPrice) / entryPrice * positionSize; }
-      if (position === -1) { balance += (entryPrice - price) / entryPrice * positionSize; }
+      if (position === 1) { 
+        const pnl = (price - entryPrice) / entryPrice * positionSize;
+        balance += pnl; 
+        if(pnl < 0) lossStreak++; else lossStreak = 0;
+      }
+      if (position === -1) { 
+        const pnl = (entryPrice - price) / entryPrice * positionSize;
+        balance += pnl; 
+        if(pnl < 0) lossStreak++; else lossStreak = 0;
+      }
       
       if (balance <= 0) { liquidate(); return; }
       
+      // Martingale Sizing
+      let baseSize = 1000;
+      if (martingale && lossStreak > 0) {
+        baseSize = baseSize * Math.pow(2, lossStreak);
+        log(`[MARTINGALE] Size multiplier: ${Math.pow(2, lossStreak)}x`);
+      }
+      if (baseSize > balance * leverage) baseSize = balance; // Max out
+      
       if (action === 'BUY') {
-        position = 1; entryPrice = price; trailPrice = price;
-        let size = autoCompound ? balance : 1000;
-        positionSize = size * leverage;
+        position = 1; entryPrice = price;
+        positionSize = baseSize * leverage;
         liqPrice = entryPrice * (1 - (1/leverage));
-        log(`[LONG] ${leverage}x @ ${fmt(price)} | Size: $${positionSize.toFixed(0)}`);
+        log(`LONG ${leverage}x @ ${fmt(price)} | Size: $${positionSize.toFixed(0)}`);
       } else if (action === 'SELL') {
-        position = -1; entryPrice = price; trailPrice = price;
-        let size = autoCompound ? balance : 1000;
-        positionSize = size * leverage;
+        position = -1; entryPrice = price;
+        positionSize = baseSize * leverage;
         liqPrice = entryPrice * (1 + (1/leverage));
-        log(`[SHORT] ${leverage}x @ ${fmt(price)} | Size: $${positionSize.toFixed(0)}`);
+        log(`SHORT ${leverage}x @ ${fmt(price)} | Size: $${positionSize.toFixed(0)}`);
       }
       currentAction = action;
-    }
-    
-    // Trailing Stop Logic
-    if (trailingStop && position !== 0) {
-      if (position === 1 && price > trailPrice) trailPrice = price;
-      if (position === -1 && price < trailPrice) trailPrice = price;
-      
-      const trailDist = entryPrice * 0.01; // 1% trail
-      if (position === 1 && price < trailPrice - trailDist) {
-        log(`[TRAIL STOP] Closed Long @ ${fmt(price)}`);
-        balance += (price - entryPrice) / entryPrice * positionSize;
-        position = 0; currentAction = 'HOLD';
-      }
-      if (position === -1 && price > trailPrice + trailDist) {
-        log(`[TRAIL STOP] Closed Short @ ${fmt(price)}`);
-        balance += (entryPrice - price) / entryPrice * positionSize;
-        position = 0; currentAction = 'HOLD';
-      }
     }
     
     // Liquidation Check
@@ -484,8 +533,8 @@ worker.onmessage = async function(e) {
     $('#brain-conf').textContent = conf.toFixed(0)+'%';
     $('#brain-agree').textContent = Math.max(buyVotes, sellVotes)+'/5000';
     
-    const buyPct = (buyVotes/50), sellPct = (sellVotes/50), holdPct = (holdVotes/50);
-    const barHtml = `<div class="b-buy" style="width:${buyPct}%"></div><div class="b-hold" style="width:${holdPct}%"></div><div class="b-sell" style="width:${sellPct}%"></div>`;
+    const bPct = (buyVotes/50), sPct = (sellVotes/50), hPct = (holdVotes/50);
+    const barHtml = `<div class="b-buy" style="width:${bPct}%"></div><div class="b-hold" style="width:${hPct}%"></div><div class="b-sell" style="width:${sPct}%"></div>`;
     $('#term-bar').innerHTML = barHtml;
     $('#brain-bar').innerHTML = barHtml;
     
@@ -501,8 +550,18 @@ worker.onmessage = async function(e) {
     pnlEl.className = unrealizedPnl >= 0 ? 'good' : 'bad';
     $('#pf-pos').textContent = position === 1 ? 'LONG' : position === -1 ? 'SHORT' : 'FLAT';
     $('#pf-pos').className = position === 1 ? 'good' : position === -1 ? 'bad' : 'mid';
-    $('#pf-entry').textContent = position !== 0 ? fmt(entryPrice) : '—';
+    
+    const streakEl = $('#pf-streak');
+    streakEl.textContent = lossStreak;
+    streakEl.className = lossStreak > 2 ? 'bad' : 'mid';
+    
     $('#pf-liq').textContent = position !== 0 ? fmt(liqPrice) : '—';
+    
+    const riskEl = $('#pf-risk');
+    if(positionSize > balance * 10) { riskEl.textContent = 'EXTREME'; riskEl.className = 'bad'; }
+    else if(positionSize > balance * 5) { riskEl.textContent = 'HIGH'; riskEl.className = 'bad'; }
+    else if(positionSize > 0) { riskEl.textContent = 'MED'; riskEl.className = 'mid'; }
+    else { riskEl.textContent = 'LOW'; riskEl.className = 'good'; }
     
     if($('#pane-portfolio').classList.contains('on')) renderEquity();
   }
@@ -586,41 +645,54 @@ function drawBrain() {
   bCtx.fillStyle = '#000'; bCtx.fillRect(0,0,W,H);
   if(!window.currentWeights) return;
   
-  const inX = W * 0.15, hidX = W * 0.5, outX = W * 0.85;
-  const inY = [H*0.15, H*0.28, H*0.42, H*0.56, H*0.7, H*0.85]; 
-  const hidY = [H*0.3, H*0.5, H*0.7];
+  const inX = W * 0.1, h1X = W * 0.35, h2X = W * 0.65, outX = W * 0.9;
+  const inY = [H*0.1, H*0.18, H*0.26, H*0.34, H*0.42, H*0.5, H*0.58, H*0.66, H*0.74, H*0.82];
+  const h1Y = [H*0.3, H*0.45, H*0.6, H*0.75];
+  const h2Y = [H*0.3, H*0.45, H*0.6, H*0.75];
   const outY = [H*0.3, H*0.5, H*0.7];
   
   bCtx.lineWidth = 1;
-  for(let i=0; i<6; i++) for(let h=0; h<3; h++) {
+  // L1
+  for(let i=0; i<10; i++) for(let h=0; h<4; h++) {
     const w = window.currentWeights.w1[i][h];
-    if(Math.abs(w) < 0.1) continue;
-    bCtx.beginPath(); bCtx.moveTo(inX, inY[i]); bCtx.lineTo(hidX, hidY[h]);
+    if(Math.abs(w) < 0.2) continue;
+    bCtx.beginPath(); bCtx.moveTo(inX, inY[i]); bCtx.lineTo(h1X, h1Y[h]);
+    bCtx.strokeStyle = w > 0 ? `rgba(0,255,156,${Math.min(1,Math.abs(w))})` : `rgba(255,46,77,${Math.min(1,Math.abs(w))})`;
+    bCtx.lineWidth = Math.abs(w) * 1.5; bCtx.stroke();
+  }
+  // L2
+  for(let i=0; i<4; i++) for(let h=0; h<4; h++) {
+    const w = window.currentWeights.w2[i][h];
+    if(Math.abs(w) < 0.2) continue;
+    bCtx.beginPath(); bCtx.moveTo(h1X, h1Y[i]); bCtx.lineTo(h2X, h2Y[h]);
+    bCtx.strokeStyle = w > 0 ? `rgba(0,255,156,${Math.min(1,Math.abs(w))})` : `rgba(255,46,77,${Math.min(1,Math.abs(w))})`;
+    bCtx.lineWidth = Math.abs(w) * 1.5; bCtx.stroke();
+  }
+  // L3
+  for(let i=0; i<4; i++) for(let o=0; o<3; o++) {
+    const w = window.currentWeights.w3[i][o];
+    if(Math.abs(w) < 0.2) continue;
+    bCtx.beginPath(); bCtx.moveTo(h2X, h2Y[i]); bCtx.lineTo(outX, outY[o]);
     bCtx.strokeStyle = w > 0 ? `rgba(0,255,156,${Math.min(1,Math.abs(w))})` : `rgba(255,46,77,${Math.min(1,Math.abs(w))})`;
     bCtx.lineWidth = Math.abs(w) * 2; bCtx.stroke();
   }
   
-  for(let h=0; h<3; h++) for(let o=0; o<3; o++) {
-    const w = window.currentWeights.w2[h];
-    bCtx.beginPath(); bCtx.moveTo(hidX, hidY[h]); bCtx.lineTo(outX, outY[o]);
-    bCtx.strokeStyle = w > 0 ? `rgba(0,255,156,${Math.min(1,Math.abs(w))})` : `rgba(255,46,77,${Math.min(1,Math.abs(w))})`;
-    bCtx.lineWidth = Math.abs(w) * 3; bCtx.stroke();
-  }
-  
-  const drawNode = (x, y, val, label) => {
-    bCtx.beginPath(); bCtx.arc(x, y, 4 + Math.abs(val)*10, 0, Math.PI*2);
+  const drawNode = (x, y, val, label, r) => {
+    bCtx.beginPath(); bCtx.arc(x, y, r + Math.abs(val)*3, 0, Math.PI*2);
     bCtx.fillStyle = val > 0 ? 'rgba(0,255,156,0.8)' : val < 0 ? 'rgba(255,46,77,0.8)' : 'rgba(255,176,0,0.8)';
-    bCtx.shadowBlur = 10; bCtx.shadowColor = bCtx.fillStyle; bCtx.fill(); bCtx.shadowBlur = 0;
-    bCtx.fillStyle = '#fff'; bCtx.font = '8px monospace'; bCtx.textAlign = 'center';
-    if(label) bCtx.fillText(label, x, y + 12);
+    bCtx.shadowBlur = 5; bCtx.shadowColor = bCtx.fillStyle; bCtx.fill(); bCtx.shadowBlur = 0;
+    bCtx.fillStyle = '#fff'; bCtx.font = '6px monospace'; bCtx.textAlign = 'center';
+    if(label) bCtx.fillText(label, x, y + 8);
   };
   
-  const inputs = ['RSI', 'EMA', 'MACD', 'CVD', 'VOL', 'OBI'];
-  inY.forEach((y, i) => drawNode(inX, y, window.currentInputs[i], inputs[i]));
-  hidY.forEach((y, i) => drawNode(hidX, y, 0.5, ''));
-  drawNode(outX, outY[0], currentAction === 'BUY' ? 1 : 0, 'BUY');
-  drawNode(outX, outY[1], currentAction === 'HOLD' ? 1 : 0, 'HOLD');
-  drawNode(outX, outY[2], currentAction === 'SELL' ? 1 : 0, 'SELL');
+  const inputs = ['RSI', 'EMA', 'MACD', 'CVD', 'VOL', 'OBI', 'ATR', 'BB', 'ROC', 'STCH'];
+  inY.forEach((y, i) => drawNode(inX, y, window.currentInputs[i], inputs[i], 2));
+  h1Y.forEach(y => drawNode(h1X, y, 0, '', 3));
+  h2Y.forEach(y => drawNode(h2X, y, 0, '', 3));
+  drawNode(outX, outY[0], currentAction === 'BUY' ? 1 : 0, 'BUY', 4);
+  drawNode(outX, outY[1], currentAction === 'HOLD' ? 1 : 0, 'HOLD', 4);
+  drawNode(outX, outY[2], currentAction === 'SELL' ? 1 : 0, 'SELL', 4);
+  
   brainAnimId = requestAnimationFrame(drawBrain);
 }
 new ResizeObserver(() => {
@@ -752,21 +824,16 @@ $('#sniper-btn').onclick = () => {
 };
 
 $('#lev-btn').onclick = () => {
-  leverage = leverage === 20 ? 100 : 20;
+  leverage = leverage === 20 ? 100 : leverage === 100 ? 200 : 20;
   $('#lev-btn').innerHTML = `LEVERAGE: <span style="float:right">${leverage}x</span>`;
-  $('#lev-btn').classList.toggle('on', leverage === 100);
+  $('#lev-btn').classList.toggle('on', leverage > 20);
 };
 
-$('#comp-btn').onclick = () => {
-  autoCompound = !autoCompound;
-  $('#comp-btn').innerHTML = `AUTO-COMPOUND: <span style="float:right">${autoCompound ? 'ON' : 'OFF'}</span>`;
-  $('#comp-btn').classList.toggle('on', autoCompound);
-};
-
-$('#trail-btn').onclick = () => {
-  trailingStop = !trailingStop;
-  $('#trail-btn').innerHTML = `TRAILING STOP: <span style="float:right">${trailingStop ? 'ON' : 'OFF'}</span>`;
-  $('#trail-btn').classList.toggle('on', trailingStop);
+$('#mart-btn').onclick = () => {
+  martingale = !martingale;
+  $('#mart-btn').innerHTML = `MARTINGALE: <span style="float:right">${martingale ? 'ON' : 'OFF'}</span>`;
+  $('#mart-btn').classList.toggle('on', martingale);
+  if(martingale) log('MARTINGALE ARMED. RISK OF RUIN: 99%');
 };
 
 function buildChips(){
@@ -789,10 +856,10 @@ function buildChips(){
 }
 
 const BOOT=[
-  'BLACKHAT OS v4.0 — exploit',
-  'injecting 5000 agents ....... OK',
-  'mounting margin engine ...... OK',
-  'arm 100x leverage ........... STANDBY',
+  'OMEGA KERNEL v5.0',
+  'injecting 5000 deep nets ...... OK',
+  'mounting 10-4-4-3 topology .... OK',
+  'arming martingale engine ...... STANDBY',
   '> SYSTEM COMPROMISED'
 ];
 function boot(){
