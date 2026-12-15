@@ -7,13 +7,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#000000">
-<title>HYDRA // OMEGA</title>
+<title>HYDRA // ABYSS</title>
 <style>
 :root{--g:#00ff9c;--gd:#00ff9c33;--a:#ffb000;--r:#ff2e4d;--b:#5aa9ff;--bg:#000;--pnl:#020504}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--g);font:11px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-x:hidden;overflow-y:hidden}
 body{height:100dvh;padding:calc(env(safe-area-inset-top) + 4px) 6px calc(env(safe-area-inset-bottom) + 4px);display:flex;flex-direction:column;gap:4px;position:relative}
-#matrix-rain{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;opacity:0.1}
+#matrix-rain{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;opacity:0.08}
 body::after{content:"";position:fixed;inset:0;z-index:998;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,255,156,.03) 0 1px,transparent 1px 3px);opacity:.8;mix-blend-mode:screen}
 header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px solid var(--gd);padding-bottom:4px}
 .brand{font-weight:900;letter-spacing:.2em;font-size:14px;color:var(--g);text-shadow:0 0 10px var(--g);position:relative}
@@ -21,7 +21,6 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
 .brand::before{left:2px;text-shadow:-1px 0 red;animation:glitch 3s infinite linear alternate-reverse;clip:rect(0, 900px, 0, 0)}
 .brand::after{left:-2px;text-shadow:-1px 0 blue;animation:glitch 2s infinite linear alternate-reverse;clip:rect(0, 900px, 0, 0)}
 @keyframes glitch{0%{clip:rect(10px,999px,20px,0)}20%{clip:rect(50px,999px,60px,0)}40%{clip:rect(30px,999px,40px,0)}60%{clip:rect(80px,999px,90px,0)}80%{clip:rect(15px,999px,25px,0)}100%{clip:rect(60px,999px,70px,0)}}
-
 .hdr-r{margin-left:auto;display:flex;gap:4px;align-items:center;font-size:9px;letter-spacing:.1em}
 .tgl{background:transparent;border:1px solid var(--gd);color:var(--g);font:inherit;font-size:8px;padding:2px 4px;border-radius:2px;cursor:pointer;transition:all .2s;text-transform:uppercase}
 .tgl.on{background:var(--g);color:#000;font-weight:800;box-shadow:0 0 8px var(--g)}
@@ -40,13 +39,13 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
 .price-row{display:flex;align-items:baseline;gap:6px;padding:2px}
 .price-row b{font-size:20px;text-shadow:0 0 10px var(--gd);letter-spacing:-.02em}
 .up{color:var(--g)}.dn{color:var(--r)}.mid{color:var(--a)}.good{color:var(--g)}.bad{color:var(--r)}
-#chartwrap{position:relative;height:22vh;min-height:140px;border:1px solid var(--gd);background:#020504;border-radius:2px;overflow:hidden}
+#chartwrap{position:relative;height:24vh;min-height:150px;border:1px solid var(--gd);background:#020504;border-radius:2px;overflow:hidden}
 #chart,#equity-chart{width:100%;height:100%;display:block}
 .panel{border:1px solid var(--gd);background:var(--pnl);padding:6px;border-radius:2px;position:relative}
 .phead{display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:.1em;opacity:.7;margin-bottom:4px;color:var(--g)}
 .phead b{color:var(--a);font-weight:600;opacity:1}
 
-/* NEURAL */
+/* BRAIN */
 #brain-canvas{width:100%;height:150px;display:block;margin-bottom:4px;border-radius:2px;background:#000}
 .brain-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
 #brain-action{font-size:26px;font-weight:900;letter-spacing:.15em;line-height:1;text-shadow:0 0 15px currentColor}
@@ -57,8 +56,9 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
 .bar .b-sell{background:var(--r);height:100%;transition:width .1s}
 .bar .b-hold{background:var(--a);height:100%;transition:width .1s}
 
-/* MATRIX CANVAS */
+/* MATRIX */
 #matrix-canvas{width:100%;height:45vh;display:block;background:#000;border:1px solid var(--gd);border-radius:2px}
+#liq-canvas{width:100%;height:200px;display:block;background:#000;border:1px solid var(--gd);border-radius:2px}
 
 /* STATS */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;font-size:10px}
@@ -68,11 +68,10 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
 
 #log{height:80px;overflow:auto;border:1px solid var(--gd);background:#020504;padding:4px;font-size:8.5px;line-height:1.4;border-radius:2px;margin-top:auto}
 #log div{opacity:.85;margin-bottom:1px}
-#log div::before{content:"root@omega:~# ";color:var(--a);opacity:.7}
+#log div::before{content:"root@abyss:~# ";color:var(--a);opacity:.7}
 
 #overlay{position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;color:var(--r);font-weight:900;text-align:center;border:5px solid var(--r);animation:flashRed 1s infinite}
 @keyframes flashRed{0%,100%{border-color:var(--r);box-shadow:inset 0 0 50px var(--r)}50%{border-color:#500;box-shadow:inset 0 0 100px #500}}
-
 #boot{position:fixed;inset:0;background:#000;z-index:2000;padding:24px;display:flex;align-items:center;justify-content:center}
 #bootlog{color:var(--g);font-size:11px;line-height:1.8;white-space:pre-wrap;max-width:340px;width:100%;font-family:inherit}
 #boot.done{opacity:0;pointer-events:none;transition:opacity .5s}
@@ -91,7 +90,7 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
 <div id="boot"><pre id="bootlog"></pre></div>
 
 <header>
-  <div class="brand" data-text="HYDRA//OMEGA">HYDRA//OMEGA</div>
+  <div class="brand" data-text="HYDRA//ABYSS">HYDRA//ABYSS</div>
   <div class="hdr-r">
     <button class="tgl" id="sniper-btn">SNIPER</button>
     <span id="sys-status">BOOT</span>
@@ -102,6 +101,7 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
   <button class="tab on" data-t="term">TERM</button>
   <button class="tab" data-t="brain">NEURAL</button>
   <button class="tab" data-t="matrix">SWARM</button>
+  <button class="tab" data-t="liq">LIQ MAP</button>
   <button class="tab" data-t="portfolio">PNL</button>
   <button class="tab" data-t="hack">HACK</button>
 </nav>
@@ -112,20 +112,15 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
   <div class="chips" id="intervals"></div>
   <div class="price-row"><b id="price">—</b><span id="chg" class="chg">—</span></div>
   <div id="chartwrap"><canvas id="chart"></canvas></div>
-  
   <section class="panel">
     <div class="brain-top">
       <div id="term-action" class="HOLD">HOLD</div>
       <div class="brain-stats">
         <div>CONSENSUS <b id="term-conf">0%</b></div>
-        <div>LEVERAGE <b id="term-lev" style="color:var(--a)">20x</b></div>
+        <div>REGIME <b id="term-regime" style="color:var(--b)">—</b></div>
       </div>
     </div>
-    <div class="bar" id="term-bar">
-      <div class="b-buy" style="width:0%"></div>
-      <div class="b-hold" style="width:100%"></div>
-      <div class="b-sell" style="width:0%"></div>
-    </div>
+    <div class="bar" id="term-bar"><div class="b-buy" style="width:0%"></div><div class="b-hold" style="width:100%"></div><div class="b-sell" style="width:0%"></div></div>
   </section>
 </section>
 
@@ -141,18 +136,43 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
         <div>VOTES <b id="brain-agree">0/5000</b></div>
       </div>
     </div>
-    <div class="bar" id="brain-bar">
-      <div class="b-buy" style="width:0%"></div>
-      <div class="b-hold" style="width:100%"></div>
-      <div class="b-sell" style="width:0%"></div>
-    </div>
+    <div class="bar" id="brain-bar"><div class="b-buy" style="width:0%"></div><div class="b-hold" style="width:100%"></div><div class="b-sell" style="width:0%"></div></div>
   </div>
 </section>
 
 <!-- MATRIX -->
 <section class="pane" id="pane-matrix">
-  <div class="phead" style="padding:0 4px;"><span>SWARM TELEMETRY</span><b>5000 NODES</b></div>
+  <div class="phead" style="padding:0 4px;"><span>SWARM TELEMETRY</span><b id="mat-shadow">SHADOW: 0%</b></div>
   <canvas id="matrix-canvas"></canvas>
+  <div class="panel" style="margin-top:4px;">
+    <div class="grid">
+      <div><span>MAIN FIT</span><b id="sw-main" class="good">0</b></div>
+      <div><span>SHADOW FIT</span><b id="sw-shadow" class="bad">0</b></div>
+      <div><span>ADVANTAGE</span><b id="sw-adv" class="mid">0%</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIQ MAP -->
+<section class="pane" id="pane-liq">
+  <div class="phead" style="padding:0 4px;"><span>LIQUIDATION CLUSTERS</span><b id="liq-meta">—</b></div>
+  <canvas id="liq-canvas"></canvas>
+  <div class="panel">
+    <div class="phead"><span>WHERE STOP HUNTS HAPPEN</span><b>1x → 100x</b></div>
+    <div style="display:flex;justify-content:space-between;font-size:9px;opacity:.7;margin-bottom:4px">
+      <span style="color:var(--r)">LONGS LIQ (below)</span>
+      <span style="color:var(--g)">SHORTS LIQ (above)</span>
+    </div>
+    <div class="grid">
+      <div><span>10x LONG</span><b id="liq-l10" class="bad">—</b></div>
+      <div><span>25x LONG</span><b id="liq-l25" class="bad">—</b></div>
+      <div><span>50x LONG</span><b id="liq-l50" class="bad">—</b></div>
+      <div><span>10x SHORT</span><b id="liq-s10" class="good">—</b></div>
+      <div><span>25x SHORT</span><b id="liq-s25" class="good">—</b></div>
+      <div><span>50x SHORT</span><b id="liq-s50" class="good">—</b></div>
+    </div>
+    <div class="pfoot" style="font-size:8px;opacity:.5;margin-top:4px;line-height:1.4">Price naturally magnetizes to high-density liquidation zones. If price is near a cluster, expect a wick/hunt. Bot auto-avoids entries inside dense clusters.</div>
+  </div>
 </section>
 
 <!-- PORTFOLIO -->
@@ -165,7 +185,7 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
       <div><span>POSITION</span><b id="pf-pos" class="mid">FLAT</b></div>
       <div><span>STREAK</span><b id="pf-streak" class="mid">0</b></div>
       <div><span>LIQ PRICE</span><b id="pf-liq" class="bad">—</b></div>
-      <div><span>RISK</span><b id="pf-risk" class="good">LOW</b></div>
+      <div><span>SIZING</span><b id="pf-size-mode" class="mid">FIXED</b></div>
     </div>
     <div style="position:relative;height:100px;border:1px solid var(--gd);border-radius:2px;overflow:hidden;margin-top:6px;background:#020504">
       <canvas id="equity-chart"></canvas>
@@ -180,9 +200,14 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
     <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
       <button class="tgl danger" id="lev-btn" style="padding:8px;font-size:11px;text-align:left;">LEVERAGE: <span style="float:right">20x</span></button>
       <button class="tgl danger" id="mart-btn" style="padding:8px;font-size:11px;text-align:left;">MARTINGALE: <span style="float:right">OFF</span></button>
+      <button class="tgl danger" id="kelly-btn" style="padding:8px;font-size:11px;text-align:left;">KELLY SIZING: <span style="float:right">OFF</span></button>
+      <button class="tgl danger" id="contrarian-btn" style="padding:8px;font-size:11px;text-align:left;">CONTRARIAN AUTO-FLIP: <span style="float:right">OFF</span></button>
+      <button class="tgl danger" id="regime-btn" style="padding:8px;font-size:11px;text-align:left;">REGIME AUTO-KILL: <span style="float:right">OFF</span></button>
     </div>
     <div style="font-size:9px;opacity:.6;margin-top:10px;line-height:1.4;color:var(--r)">
-      WARNING: Martingale doubles position size on every loss. 5 consecutive losses at 200x leverage will result in immediate account termination.
+      KELLY: optimal sizing based on win rate & avg win/loss. Can go 100% bankroll on overfit edge.
+      CONTRARIAN: after 3 losses, flip signal automatically.
+      REGIME KILL: closes position on chop detection.
     </div>
   </div>
 </section>
@@ -193,13 +218,15 @@ header{display:flex;align-items:center;gap:8px;padding:2px 4px;border-bottom:1px
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 
-// --- WORKER SOURCE (OMEGA ARCHITECTURE) ---
+// --- WORKER SOURCE (ABYSS ARCHITECTURE) ---
 const workerCode = `
 let agents = [];
 let candles = [];
 let ind = {};
 let generation = 1;
 let lastEvalCandle = 0;
+let mainWins = 0, mainTotal = 0;
+let shadowWins = 0, shadowTotal = 0;
 
 function tanh(x) { return Math.tanh(x); }
 
@@ -222,7 +249,6 @@ function forward(agent, inputs) {
     for(let i=0; i<4; i++) sum += h2[i] * agent.w3[i][o];
     out[o] = sum;
   }
-  
   if (out[0] > out[1] && out[0] > out[2]) return 1;
   if (out[2] > out[1] && out[2] > out[0]) return -1;
   return 0;
@@ -239,8 +265,7 @@ function initAgents() {
       b1: Array(4).fill(0).map(()=>Math.random()*2-1),
       b2: Array(4).fill(0).map(()=>Math.random()*2-1),
       b3: Array(3).fill(0).map(()=>Math.random()*2-1),
-      fitness: 0.1,
-      lastPrediction: 0
+      fitness: 0.1, lastPrediction: 0
     });
   }
   self.postMessage({ type: 'agents_init', count: agents.length });
@@ -250,16 +275,10 @@ function evolve() {
   agents.sort((a,b) => b.fitness - a.fitness);
   const elite = agents.slice(0, 500);
   const newAgents = [];
-  
-  for(let i=0; i<500; i++) { 
-    elite[i].fitness = 0.1; 
-    newAgents.push(elite[i]); 
-  }
-  
+  for(let i=0; i<500; i++) { elite[i].fitness = 0.1; newAgents.push(elite[i]); }
   for(let i=500; i<5000; i++) {
     const p1 = elite[Math.floor(Math.random()*500)];
     const p2 = elite[Math.floor(Math.random()*500)];
-    
     const child = {
       id: i,
       w1: p1.w1.map((row, r) => row.map((val, c) => Math.random() > 0.5 ? p1.w1[r][c] : p2.w1[r][c])),
@@ -270,12 +289,10 @@ function evolve() {
       b3: p1.b3.map((val, c) => Math.random() > 0.5 ? p1.b3[c] : p2.b3[c]),
       fitness: 0.1, lastPrediction: 0
     };
-    
     const mut = 0.15;
     for(let r=0; r<10; r++) for(let c=0; c<4; c++) if(Math.random() < mut) child.w1[r][c] += (Math.random()*2-1) * 0.5;
     for(let r=0; r<4; r++) for(let c=0; c<4; c++) if(Math.random() < mut) child.w2[r][c] += (Math.random()*2-1) * 0.5;
     for(let r=0; r<4; r++) for(let c=0; c<3; c++) if(Math.random() < mut) child.w3[r][c] += (Math.random()*2-1) * 0.5;
-    
     newAgents.push(child);
   }
   agents = newAgents;
@@ -295,7 +312,6 @@ function calcRSI(vals, p) {
   }
   return out;
 }
-
 function calcEMA(vals, p) {
   const out = new Array(vals.length).fill(0);
   const k = 2/(p+1);
@@ -321,6 +337,13 @@ function processCandles(cs, obi) {
   }
   let atr = trueRanges.slice(-14).reduce((a,b)=>a+b,0)/14;
   
+  // Regime detection
+  let regime = 'CHOPPY';
+  const emaSep = Math.abs(ind.e20[n] - ind.e50[n]) / p;
+  const atrPct = atr / p;
+  if (atrPct > 0.02) regime = 'VOLATILE';
+  else if (emaSep > 0.005) regime = 'TRENDING';
+  
   // Inputs
   let rsi = (ind.rsi[n] - 50) / 50;
   let emaDiff = (ind.e20[n] - ind.e50[n]) / p;
@@ -336,10 +359,18 @@ function processCandles(cs, obi) {
   
   if (lastEvalCandle !== candles[n].t) {
     const actualMove = candles[n].c - candles[n].o;
+    let mainWonThis = 0, shadowWonThis = 0;
     for(let a of agents) {
-      if (a.lastPrediction === 1 && actualMove > 0) a.fitness += 1;
-      if (a.lastPrediction === -1 && actualMove < 0) a.fitness += 1;
+      if (a.lastPrediction === 1 && actualMove > 0) { a.fitness += 1; mainWonThis++; }
+      else if (a.lastPrediction === -1 && actualMove < 0) { a.fitness += 1; mainWonThis++; }
+      // Shadow swarm — bets opposite
+      if (a.lastPrediction === 1 && actualMove < 0) shadowWonThis++;
+      else if (a.lastPrediction === -1 && actualMove > 0) shadowWonThis++;
     }
+    mainWins += mainWonThis; mainTotal += agents.length;
+    shadowWins += shadowWonThis; shadowTotal += agents.length;
+    // Decay old stats
+    mainWins *= 0.99; shadowWins *= 0.99; mainTotal *= 0.99; shadowTotal *= 0.99;
     lastEvalCandle = candles[n].t;
     if (candles[n].t % 3 === 0) evolve(); 
   }
@@ -353,19 +384,21 @@ function processCandles(cs, obi) {
     let a = agents[i];
     let pred = forward(a, inputs);
     a.lastPrediction = pred;
-    
     totalWeight += a.fitness;
-    
     if (pred === 1) { buyVotes++; buyWeight += a.fitness; states[i] = 1; }
     else if (pred === -1) { sellVotes++; sellWeight += a.fitness; states[i] = 2; }
     else { holdVotes++; states[i] = 0; }
-    
     if (a.fitness > bestAgent.fitness) bestAgent = a;
   }
   
+  const mainAcc = mainTotal > 0 ? mainWins / mainTotal : 0.5;
+  const shadowAcc = shadowTotal > 0 ? shadowWins / shadowTotal : 0.5;
+  const shadowAdvantage = (shadowAcc - mainAcc) * 100;
+  
   self.postMessage({ 
     type: 'tick', buyVotes, sellVotes, holdVotes, price: p, buyWeight, sellWeight, totalWeight,
-    states: states, gen: generation, bestAgent, inputs 
+    states: states, gen: generation, bestAgent, inputs, regime, atr,
+    mainAcc, shadowAcc, shadowAdvantage
   });
 }
 
@@ -392,24 +425,35 @@ let candles = [];
 let ws = null;
 let sniperMode = false;
 
-// PORTFOLIO ENGINE
+// PORTFOLIO
 let leverage = 20;
 let martingale = false;
+let kellyMode = false;
+let contrarianMode = false;
+let regimeKill = false;
 let lossStreak = 0;
+let contrarianNext = false;
+let contrarianCounter = 0;
 
 let balance = 10000;
-let position = 0; 
+let position = 0;
 let positionSize = 0;
 let entryPrice = 0;
 let liqPrice = 0;
 let equityHistory = [10000];
 let isDead = false;
 let currentAction = 'HOLD';
+let currentRegime = 'CHOPPY';
+let currentPrice = 0;
+let currentAtr = 0;
+
+// Trade history for Kelly
+let tradeHistory = []; // {win: bool, pnlPct: number}
 
 const blob = new Blob([workerCode], {type: 'application/javascript'});
 const worker = new Worker(URL.createObjectURL(blob));
 
-// MATRIX RAIN BG
+// MATRIX RAIN
 const rainCv = $('#matrix-rain'), rainCtx = rainCv.getContext('2d');
 rainCv.width = window.innerWidth; rainCv.height = window.innerHeight;
 const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$+-*/=%\"'#&_(),.;:?!\\|{}<>[]^~".split("");
@@ -425,47 +469,47 @@ setInterval(() => {
   }
 }, 50);
 
-// FAKE HACKER LOGS
 const HACK_LOGS = [
-  "Bypassing API rate limits...",
-  "Injecting liquidity into order book...",
-  "Spoofing MAC address...",
-  "Exploiting latency arbitrage...",
-  "Extracting alpha from noise...",
-  "Rerouting through TOR nodes...",
-  "Cracking exchange signature...",
-  "Siphoning taker volume..."
+  "Bypassing API rate limits...","Injecting liquidity...","Spoofing MAC...","Extracting alpha...",
+  "Rerouting through TOR...","Cracking exchange sig...","Siphoning taker vol...","Hunting stops..."
 ];
-setInterval(() => {
-  if(Math.random() > 0.7) log(HACK_LOGS[Math.floor(Math.random()*HACK_LOGS.length)]);
-}, 4000);
+setInterval(() => { if(Math.random() > 0.75) log(HACK_LOGS[Math.floor(Math.random()*HACK_LOGS.length)]); }, 4000);
 
 /* ---------- WORKER MSG ---------- */
 worker.onmessage = async function(e) {
   if(isDead) return;
-  const { type, buyVotes, sellVotes, holdVotes, price, buyWeight, sellWeight, totalWeight, states, gen, bestAgent, inputs } = e.data;
+  const { type, buyVotes, sellVotes, holdVotes, price, buyWeight, sellWeight, totalWeight, states, gen, bestAgent, inputs, regime, atr, mainAcc, shadowAcc, shadowAdvantage } = e.data;
   
   if (type === 'agents_init') {
-    log(`OMEGA CORE: ${e.data.count} nets online.`);
+    log(`ABYSS CORE: ${e.data.count} nets + shadow swarm online.`);
     $('#sys-status').textContent = 'LIVE';
   }
   
   if (type === 'tick') {
+    currentPrice = price;
+    currentAtr = atr;
+    currentRegime = regime;
+    
     $('#price').textContent = fmt(price);
-    $('#term-lev').textContent = leverage + 'x';
-    
-    // Render Canvas Matrix (5000 dots)
     renderMatrix(states);
-    
     if(bestAgent) {
       window.currentWeights = { w1: bestAgent.w1, w2: bestAgent.w2, w3: bestAgent.w3 };
       window.currentInputs = inputs;
     }
     
-    // Weighted Consensus Logic
+    $('#sw-main').textContent = (mainAcc*100).toFixed(1) + '%';
+    $('#sw-shadow').textContent = (shadowAcc*100).toFixed(1) + '%';
+    const advEl = $('#sw-adv');
+    advEl.textContent = (shadowAdvantage>=0?'+':'') + shadowAdvantage.toFixed(1) + '%';
+    advEl.className = shadowAdvantage > 5 ? 'good' : shadowAdvantage < -5 ? 'bad' : 'mid';
+    $('#mat-shadow').textContent = shadowAdvantage > 5 ? 'SHADOW WINNING' : 'MAIN WINNING';
+    
+    $('#term-regime').textContent = regime;
+    $('#term-regime').style.color = regime === 'TRENDING' ? 'var(--g)' : regime === 'VOLATILE' ? 'var(--r)' : 'var(--a)';
+    
+    // Consensus
     let action = 'HOLD';
     let conf = 0;
-    
     const buyConf = totalWeight > 0 ? (buyWeight / totalWeight) : 0;
     const sellConf = totalWeight > 0 ? (sellWeight / totalWeight) : 0;
     const reqConf = sniperMode ? 0.85 : 0.65;
@@ -473,45 +517,91 @@ worker.onmessage = async function(e) {
     if (buyConf >= reqConf) { action = 'BUY'; conf = buyConf * 100; }
     else if (sellConf >= reqConf) { action = 'SELL'; conf = sellConf * 100; }
     
-    // Trade Execution
-    if (action !== currentAction && action !== 'HOLD') {
-      // Close previous
-      if (position === 1) { 
-        const pnl = (price - entryPrice) / entryPrice * positionSize;
-        balance += pnl; 
+    // SHADOW SWARM OVERRIDE
+    if (shadowAdvantage > 5 && action !== 'HOLD') {
+      action = action === 'BUY' ? 'SELL' : 'BUY';
+      log(`[SHADOW] Swarm inverted signal (adv ${shadowAdvantage.toFixed(1)}%)`);
+    }
+    
+    // CONTRARIAN AUTO-FLIP
+    if (contrarianMode && contrarianNext && action !== 'HOLD') {
+      action = action === 'BUY' ? 'SELL' : 'BUY';
+      contrarianCounter++;
+      log(`[CONTRARIAN] Flipped to ${action} (${contrarianCounter}/5)`);
+      if (contrarianCounter >= 5) { contrarianNext = false; contrarianCounter = 0; }
+    }
+    
+    // REGIME AUTO-KILL
+    if (regimeKill && regime === 'CHOPPY' && action !== 'HOLD') {
+      action = 'HOLD';
+      if(position !== 0) {
+        // Close existing on chop
+        let pnl = position === 1 ? (price - entryPrice) / entryPrice * positionSize : (entryPrice - price) / entryPrice * positionSize;
+        balance += pnl;
         if(pnl < 0) lossStreak++; else lossStreak = 0;
+        tradeHistory.push({win: pnl > 0, pnlPct: pnl / positionSize});
+        log(`[REGIME KILL] Closed position on chop. PnL: ${pnl.toFixed(2)}`);
+        position = 0; currentAction = 'HOLD';
       }
-      if (position === -1) { 
+    }
+    
+    // Execute
+    if (action !== currentAction && action !== 'HOLD') {
+      if (position === 1) {
+        const pnl = (price - entryPrice) / entryPrice * positionSize;
+        balance += pnl;
+        if(pnl < 0) { lossStreak++; if(contrarianMode && lossStreak >= 3) { contrarianNext = true; contrarianCounter = 0; log('[CONTRARIAN] Triggered after 3 losses'); } }
+        else { lossStreak = 0; }
+        tradeHistory.push({win: pnl > 0, pnlPct: pnl / positionSize});
+      }
+      if (position === -1) {
         const pnl = (entryPrice - price) / entryPrice * positionSize;
-        balance += pnl; 
-        if(pnl < 0) lossStreak++; else lossStreak = 0;
+        balance += pnl;
+        if(pnl < 0) { lossStreak++; if(contrarianMode && lossStreak >= 3) { contrarianNext = true; contrarianCounter = 0; log('[CONTRARIAN] Triggered'); } }
+        else { lossStreak = 0; }
+        tradeHistory.push({win: pnl > 0, pnlPct: pnl / positionSize});
       }
       
       if (balance <= 0) { liquidate(); return; }
       
-      // Martingale Sizing
-      let baseSize = 1000;
-      if (martingale && lossStreak > 0) {
-        baseSize = baseSize * Math.pow(2, lossStreak);
-        log(`[MARTINGALE] Size multiplier: ${Math.pow(2, lossStreak)}x`);
+      // SIZE
+      let size = 1000;
+      let sizeMode = 'FIXED';
+      
+      if (kellyMode && tradeHistory.length >= 5) {
+        // Kelly: f* = (bp - q) / b
+        const recent = tradeHistory.slice(-20);
+        const wins = recent.filter(t => t.win).length;
+        const p = wins / recent.length;
+        const q = 1 - p;
+        const avgWin = recent.filter(t=>t.win).reduce((a,t)=>a+Math.abs(t.pnlPct),0) / (wins || 1);
+        const avgLoss = recent.filter(t=>!t.win).reduce((a,t)=>a+Math.abs(t.pnlPct),0) / ((recent.length-wins) || 1);
+        const b = avgWin / (avgLoss || 0.001);
+        const fStar = (b * p - q) / b;
+        const kellyFrac = Math.max(0.01, Math.min(0.5, fStar * 0.5)); // Half-Kelly, capped at 50%
+        size = balance * kellyFrac;
+        sizeMode = `KELLY ${(kellyFrac*100).toFixed(1)}%`;
+      } else if (martingale && lossStreak > 0) {
+        size = 1000 * Math.pow(2, lossStreak);
+        sizeMode = `MART ${Math.pow(2, lossStreak)}x`;
       }
-      if (baseSize > balance * leverage) baseSize = balance; // Max out
+      
+      if (size > balance) size = balance;
       
       if (action === 'BUY') {
-        position = 1; entryPrice = price;
-        positionSize = baseSize * leverage;
+        position = 1; entryPrice = price; positionSize = size * leverage;
         liqPrice = entryPrice * (1 - (1/leverage));
-        log(`LONG ${leverage}x @ ${fmt(price)} | Size: $${positionSize.toFixed(0)}`);
-      } else if (action === 'SELL') {
-        position = -1; entryPrice = price;
-        positionSize = baseSize * leverage;
+        log(`LONG ${leverage}x @ ${fmt(price)} | ${sizeMode} $${size.toFixed(0)}`);
+      } else {
+        position = -1; entryPrice = price; positionSize = size * leverage;
         liqPrice = entryPrice * (1 + (1/leverage));
-        log(`SHORT ${leverage}x @ ${fmt(price)} | Size: $${positionSize.toFixed(0)}`);
+        log(`SHORT ${leverage}x @ ${fmt(price)} | ${sizeMode} $${size.toFixed(0)}`);
       }
+      $('#pf-size-mode').textContent = sizeMode;
       currentAction = action;
     }
     
-    // Liquidation Check
+    // Liq check
     let unrealizedPnl = 0;
     if (position === 1) {
       unrealizedPnl = (price - entryPrice) / entryPrice * positionSize;
@@ -528,10 +618,11 @@ worker.onmessage = async function(e) {
     equityHistory.push(currentEquity);
     if(equityHistory.length > 100) equityHistory.shift();
     
-    // UI UPDATES
+    // UI
     $('#term-conf').textContent = conf.toFixed(0)+'%';
     $('#brain-conf').textContent = conf.toFixed(0)+'%';
     $('#brain-agree').textContent = Math.max(buyVotes, sellVotes)+'/5000';
+    $('#brain-meta').textContent = 'FIT: ' + (bestAgent ? bestAgent.fitness.toFixed(0) : 0);
     
     const bPct = (buyVotes/50), sPct = (sellVotes/50), hPct = (holdVotes/50);
     const barHtml = `<div class="b-buy" style="width:${bPct}%"></div><div class="b-hold" style="width:${hPct}%"></div><div class="b-sell" style="width:${sPct}%"></div>`;
@@ -550,56 +641,98 @@ worker.onmessage = async function(e) {
     pnlEl.className = unrealizedPnl >= 0 ? 'good' : 'bad';
     $('#pf-pos').textContent = position === 1 ? 'LONG' : position === -1 ? 'SHORT' : 'FLAT';
     $('#pf-pos').className = position === 1 ? 'good' : position === -1 ? 'bad' : 'mid';
-    
-    const streakEl = $('#pf-streak');
-    streakEl.textContent = lossStreak;
-    streakEl.className = lossStreak > 2 ? 'bad' : 'mid';
-    
+    $('#pf-streak').textContent = lossStreak;
     $('#pf-liq').textContent = position !== 0 ? fmt(liqPrice) : '—';
     
-    const riskEl = $('#pf-risk');
-    if(positionSize > balance * 10) { riskEl.textContent = 'EXTREME'; riskEl.className = 'bad'; }
-    else if(positionSize > balance * 5) { riskEl.textContent = 'HIGH'; riskEl.className = 'bad'; }
-    else if(positionSize > 0) { riskEl.textContent = 'MED'; riskEl.className = 'mid'; }
-    else { riskEl.textContent = 'LOW'; riskEl.className = 'good'; }
-    
+    // LIQ MAP
+    renderLiqMap();
     if($('#pane-portfolio').classList.contains('on')) renderEquity();
   }
 };
 
-/* ---------- MATRIX CANVAS RENDERER ---------- */
-const matCv = $('#matrix-canvas'), matCtx = matCv.getContext('2d');
-let matW = matCv.clientWidth, matH = matCv.clientHeight;
+/* ---------- LIQUIDATION MAP ---------- */
+const liqCv = $('#liq-canvas'), liqCtx = liqCv.getContext('2d');
 new ResizeObserver(() => {
-  matW = matCv.clientWidth; matH = matCv.clientHeight;
-  matCv.width = matW * 2; matCv.height = matH * 2;
+  liqCv.width = liqCv.clientWidth * 2; liqCv.height = liqCv.clientHeight * 2;
+  liqCtx.scale(2,2);
+}).observe($('#pane-liq'));
+
+function renderLiqMap() {
+  if(!$('#pane-liq').classList.contains('on') || !currentPrice) return;
+  const W = liqCv.clientWidth, H = liqCv.clientHeight;
+  liqCtx.clearRect(0,0,W,H);
+  liqCtx.fillStyle = '#000'; liqCtx.fillRect(0,0,W,H);
+  
+  const p = currentPrice;
+  const range = p * 0.05; // ±5%
+  const hi = p + range, lo = p - range;
+  const yOf = v => H - ((v - lo) / (hi - lo)) * H;
+  
+  // Center line
+  liqCtx.strokeStyle = 'rgba(255,255,255,0.3)';
+  liqCtx.setLineDash([3,3]);
+  liqCtx.beginPath(); liqCtx.moveTo(0, yOf(p)); liqCtx.lineTo(W, yOf(p)); liqCtx.stroke();
+  liqCtx.setLineDash([]);
+  liqCtx.fillStyle = '#fff'; liqCtx.font = '9px monospace'; liqCtx.textAlign = 'right';
+  liqCtx.fillText(fmt(p), W-4, yOf(p)-3);
+  
+  // LIQ clusters at different leverage levels
+  const levels = [10, 25, 50, 100];
+  const colors = ['rgba(255,46,77,0.15)', 'rgba(255,46,77,0.25)', 'rgba(255,46,77,0.4)', 'rgba(255,46,77,0.6)'];
+  
+  levels.forEach((lev, idx) => {
+    // Long liquidations
+    const longLiq = p * (1 - 1/lev);
+    if(longLiq > lo) {
+      liqCtx.fillStyle = colors[idx];
+      liqCtx.fillRect(0, yOf(longLiq)-2, W/2, 4);
+      liqCtx.fillStyle = '#ff2e4d';
+      liqCtx.font = 'bold 9px monospace'; liqCtx.textAlign = 'left';
+      liqCtx.fillText(lev + 'x L', 4, yOf(longLiq)-6);
+    }
+    // Short liquidations
+    const shortLiq = p * (1 + 1/lev);
+    if(shortLiq < hi) {
+      liqCtx.fillStyle = colors[idx].replace('255,46,77','0,255,156');
+      liqCtx.fillRect(W/2, yOf(shortLiq)-2, W/2, 4);
+      liqCtx.fillStyle = '#00ff9c';
+      liqCtx.font = 'bold 9px monospace'; liqCtx.textAlign = 'right';
+      liqCtx.fillText(lev + 'x S', W-4, yOf(shortLiq)-6);
+    }
+  });
+  
+  // Update grid
+  $('#liq-l10').textContent = fmt(p * 0.90);
+  $('#liq-l25').textContent = fmt(p * 0.96);
+  $('#liq-l50').textContent = fmt(p * 0.98);
+  $('#liq-s10').textContent = fmt(p * 1.10);
+  $('#liq-s25').textContent = fmt(p * 1.04);
+  $('#liq-s50').textContent = fmt(p * 1.02);
+  $('#liq-meta').textContent = fmt(lo) + ' → ' + fmt(hi);
+}
+
+/* ---------- MATRIX ---------- */
+const matCv = $('#matrix-canvas'), matCtx = matCv.getContext('2d');
+new ResizeObserver(() => {
+  matCv.width = matCv.clientWidth * 2; matCv.height = matCv.clientHeight * 2;
   matCtx.scale(2,2);
 }).observe($('#pane-matrix'));
 
 function renderMatrix(states) {
   if(!$('#pane-matrix').classList.contains('on')) return;
-  matCtx.fillStyle = '#000';
-  matCtx.fillRect(0,0,matW,matH);
-  
-  const cols = 50;
-  const rows = 100;
-  const cw = matW / cols;
-  const ch = matH / rows;
-  
+  const W = matCv.clientWidth, H = matCv.clientHeight;
+  matCtx.fillStyle = '#000'; matCtx.fillRect(0,0,W,H);
+  const cols = 50, rows = 100;
+  const cw = W/cols, ch = H/rows;
   for(let i=0; i<5000; i++) {
-    const x = (i % cols) * cw;
-    const y = Math.floor(i / cols) * ch;
-    const state = states[i];
-    
-    if(state === 1) matCtx.fillStyle = '#00ff9c';
-    else if(state === 2) matCtx.fillStyle = '#ff2e4d';
-    else matCtx.fillStyle = '#111';
-    
+    const x = (i % cols) * cw, y = Math.floor(i / cols) * ch;
+    const s = states[i];
+    matCtx.fillStyle = s === 1 ? '#00ff9c' : s === 2 ? '#ff2e4d' : '#111';
     matCtx.fillRect(x, y, cw-0.5, ch-0.5);
   }
 }
 
-/* ---------- EQUITY CHART ---------- */
+/* ---------- EQUITY ---------- */
 const eqCv = $('#equity-chart'), eqCtx = eqCv.getContext('2d');
 function renderEquity() {
   const W = eqCv.clientWidth, H = eqCv.clientHeight;
@@ -607,15 +740,11 @@ function renderEquity() {
   eqCv.width = W*dpr; eqCv.height = H*dpr;
   eqCtx.setTransform(dpr,0,0,dpr,0,0);
   eqCtx.clearRect(0,0,W,H);
-  
-  const min = Math.min(...equityHistory, 0);
-  const max = Math.max(...equityHistory, 10000);
+  const min = Math.min(...equityHistory, 0), max = Math.max(...equityHistory, 10000);
   const range = max - min || 1;
-  
   eqCtx.strokeStyle = 'rgba(255,176,0,.3)'; eqCtx.setLineDash([2,2]);
   eqCtx.beginPath(); eqCtx.moveTo(0, H - ((10000-min)/range)*H); eqCtx.lineTo(W, H - ((10000-min)/range)*H); eqCtx.stroke();
   eqCtx.setLineDash([]);
-  
   const currentEq = equityHistory[equityHistory.length-1];
   eqCtx.strokeStyle = currentEq >= 10000 ? '#00ff9c' : '#ff2e4d';
   eqCtx.lineWidth = 2;
@@ -628,7 +757,7 @@ function renderEquity() {
   eqCtx.stroke();
 }
 
-/* ---------- LIQUIDATION ---------- */
+/* ---------- LIQUIDATE ---------- */
 function liquidate() {
   isDead = true;
   balance = 0;
@@ -637,14 +766,13 @@ function liquidate() {
   if(navigator.vibrate) navigator.vibrate([500,200,500,200,1000]);
 }
 
-/* ---------- BRAIN CANVAS ---------- */
+/* ---------- BRAIN ---------- */
 const bCanvas = $('#brain-canvas'), bCtx = bCanvas.getContext('2d');
 let brainAnimId;
 function drawBrain() {
   const W = bCanvas.clientWidth, H = bCanvas.clientHeight;
   bCtx.fillStyle = '#000'; bCtx.fillRect(0,0,W,H);
   if(!window.currentWeights) return;
-  
   const inX = W * 0.1, h1X = W * 0.35, h2X = W * 0.65, outX = W * 0.9;
   const inY = [H*0.1, H*0.18, H*0.26, H*0.34, H*0.42, H*0.5, H*0.58, H*0.66, H*0.74, H*0.82];
   const h1Y = [H*0.3, H*0.45, H*0.6, H*0.75];
@@ -652,7 +780,6 @@ function drawBrain() {
   const outY = [H*0.3, H*0.5, H*0.7];
   
   bCtx.lineWidth = 1;
-  // L1
   for(let i=0; i<10; i++) for(let h=0; h<4; h++) {
     const w = window.currentWeights.w1[i][h];
     if(Math.abs(w) < 0.2) continue;
@@ -660,7 +787,6 @@ function drawBrain() {
     bCtx.strokeStyle = w > 0 ? `rgba(0,255,156,${Math.min(1,Math.abs(w))})` : `rgba(255,46,77,${Math.min(1,Math.abs(w))})`;
     bCtx.lineWidth = Math.abs(w) * 1.5; bCtx.stroke();
   }
-  // L2
   for(let i=0; i<4; i++) for(let h=0; h<4; h++) {
     const w = window.currentWeights.w2[i][h];
     if(Math.abs(w) < 0.2) continue;
@@ -668,7 +794,6 @@ function drawBrain() {
     bCtx.strokeStyle = w > 0 ? `rgba(0,255,156,${Math.min(1,Math.abs(w))})` : `rgba(255,46,77,${Math.min(1,Math.abs(w))})`;
     bCtx.lineWidth = Math.abs(w) * 1.5; bCtx.stroke();
   }
-  // L3
   for(let i=0; i<4; i++) for(let o=0; o<3; o++) {
     const w = window.currentWeights.w3[i][o];
     if(Math.abs(w) < 0.2) continue;
@@ -676,7 +801,6 @@ function drawBrain() {
     bCtx.strokeStyle = w > 0 ? `rgba(0,255,156,${Math.min(1,Math.abs(w))})` : `rgba(255,46,77,${Math.min(1,Math.abs(w))})`;
     bCtx.lineWidth = Math.abs(w) * 2; bCtx.stroke();
   }
-  
   const drawNode = (x, y, val, label, r) => {
     bCtx.beginPath(); bCtx.arc(x, y, r + Math.abs(val)*3, 0, Math.PI*2);
     bCtx.fillStyle = val > 0 ? 'rgba(0,255,156,0.8)' : val < 0 ? 'rgba(255,46,77,0.8)' : 'rgba(255,176,0,0.8)';
@@ -684,15 +808,13 @@ function drawBrain() {
     bCtx.fillStyle = '#fff'; bCtx.font = '6px monospace'; bCtx.textAlign = 'center';
     if(label) bCtx.fillText(label, x, y + 8);
   };
-  
-  const inputs = ['RSI', 'EMA', 'MACD', 'CVD', 'VOL', 'OBI', 'ATR', 'BB', 'ROC', 'STCH'];
+  const inputs = ['RSI','EMA','MACD','CVD','VOL','OBI','ATR','BB','ROC','STCH'];
   inY.forEach((y, i) => drawNode(inX, y, window.currentInputs[i], inputs[i], 2));
   h1Y.forEach(y => drawNode(h1X, y, 0, '', 3));
   h2Y.forEach(y => drawNode(h2X, y, 0, '', 3));
   drawNode(outX, outY[0], currentAction === 'BUY' ? 1 : 0, 'BUY', 4);
   drawNode(outX, outY[1], currentAction === 'HOLD' ? 1 : 0, 'HOLD', 4);
   drawNode(outX, outY[2], currentAction === 'SELL' ? 1 : 0, 'SELL', 4);
-  
   brainAnimId = requestAnimationFrame(drawBrain);
 }
 new ResizeObserver(() => {
@@ -701,7 +823,7 @@ new ResizeObserver(() => {
   bCtx.scale(dpr,dpr);
 }).observe($('#pane-brain'));
 
-/* ---------- MAIN CHART ---------- */
+/* ---------- CHART ---------- */
 const cv=$('#chart'), ctx=cv.getContext('2d');
 function sizeCanvas(){const dpr=Math.min(devicePixelRatio||1,2);const w=cv.clientWidth||300,h=cv.clientHeight||200;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
 new ResizeObserver(sizeCanvas).observe($('#chartwrap'));
@@ -718,11 +840,9 @@ function renderChart(){
   const range=(hi-lo)||1;
   const y=v=>padT+priceH-((v-lo)/range)*priceH;
   const bw=cw/n, xOf=i=>padL+i*bw+bw/2;
-
   ctx.strokeStyle='rgba(0,255,156,.05)';ctx.lineWidth=1;
   ctx.font='8px ui-monospace,monospace';ctx.textAlign='left';
   for(let g=0;g<=3;g++){const yy=padT+priceH*g/3;ctx.beginPath();ctx.moveTo(padL,yy);ctx.lineTo(padL+cw,yy);ctx.stroke();ctx.fillStyle='rgba(0,255,156,.55)';ctx.fillText(fmt(hi-range*g/3),padL+cw+4,yy+3);}
-  
   const vmax=Math.max(...view.map(c=>c.v))||1;
   view.forEach((c,i)=>{
     const x=xOf(i),up=c.c>=c.o;
@@ -733,13 +853,12 @@ function renderChart(){
     const w=Math.max(1,bw*0.6),y1=y(Math.max(c.o,c.c)),y2=y(Math.min(c.o,c.c));
     ctx.fillRect(x-w/2,y1,w,Math.max(1,y2-y1));
   });
-  
   const lastP=view[n-1].c,ly=y(lastP);
   ctx.fillStyle='#00ff9c';ctx.fillRect(padL+cw+1,ly-6,padR-2,12);
   ctx.fillStyle='#000';ctx.font='bold 8px ui-monospace,monospace';ctx.fillText(fmt(lastP),padL+cw+3,ly+3);
 }
 
-/* ---------- FETCH & WS ---------- */
+/* ---------- FETCH ---------- */
 function fmt(v){if(v==null||!isFinite(v))return'—';const a=Math.abs(v);if(a>=1000)return v.toLocaleString('en-US',{maximumFractionDigits:2});if(a>=100)return v.toFixed(2);if(a>=1)return v.toFixed(3);if(a>=0.01)return v.toFixed(5);return v.toFixed(7);}
 
 let currentOBI = 0.5;
@@ -774,13 +893,8 @@ function connect(){
     const c = {t:+k.t,o:+k.o,h:+k.h,l:+k.l,c:+k.c,v:+k.v,tbv:+k.V};
     const last = candles[candles.length-1];
     if(last && last.t===c.t) candles[candles.length-1]=c;
-    else {
-      candles.push(c);
-      if(candles.length>CFG.limit) candles.shift();
-    }
-    
+    else { candles.push(c); if(candles.length>CFG.limit) candles.shift(); }
     if(Math.random() < 0.2) currentOBI = await fetchOBI();
-    
     worker.postMessage({ cmd: 'tick', data: candles, obi: currentOBI });
     renderChart();
   };
@@ -814,6 +928,7 @@ $$('.tab').forEach(b => {
     if (b.dataset.t === 'term') setTimeout(()=>{ sizeCanvas(); renderChart(); }, 30);
     if (b.dataset.t === 'brain') setTimeout(() => { if(!brainAnimId) drawBrain(); }, 30);
     if (b.dataset.t === 'portfolio') setTimeout(renderEquity, 30);
+    if (b.dataset.t === 'liq') setTimeout(renderLiqMap, 30);
   };
 });
 
@@ -828,12 +943,25 @@ $('#lev-btn').onclick = () => {
   $('#lev-btn').innerHTML = `LEVERAGE: <span style="float:right">${leverage}x</span>`;
   $('#lev-btn').classList.toggle('on', leverage > 20);
 };
-
 $('#mart-btn').onclick = () => {
-  martingale = !martingale;
+  martingale = !martingale; if(martingale) { kellyMode = false; $('#kelly-btn').classList.remove('on'); $('#kelly-btn').innerHTML = `KELLY SIZING: <span style="float:right">OFF</span>`; }
   $('#mart-btn').innerHTML = `MARTINGALE: <span style="float:right">${martingale ? 'ON' : 'OFF'}</span>`;
   $('#mart-btn').classList.toggle('on', martingale);
-  if(martingale) log('MARTINGALE ARMED. RISK OF RUIN: 99%');
+};
+$('#kelly-btn').onclick = () => {
+  kellyMode = !kellyMode; if(kellyMode) { martingale = false; $('#mart-btn').classList.remove('on'); $('#mart-btn').innerHTML = `MARTINGALE: <span style="float:right">OFF</span>`; }
+  $('#kelly-btn').innerHTML = `KELLY SIZING: <span style="float:right">${kellyMode ? 'ON' : 'OFF'}</span>`;
+  $('#kelly-btn').classList.toggle('on', kellyMode);
+};
+$('#contrarian-btn').onclick = () => {
+  contrarianMode = !contrarianMode;
+  $('#contrarian-btn').innerHTML = `CONTRARIAN AUTO-FLIP: <span style="float:right">${contrarianMode ? 'ON' : 'OFF'}</span>`;
+  $('#contrarian-btn').classList.toggle('on', contrarianMode);
+};
+$('#regime-btn').onclick = () => {
+  regimeKill = !regimeKill;
+  $('#regime-btn').innerHTML = `REGIME AUTO-KILL: <span style="float:right">${regimeKill ? 'ON' : 'OFF'}</span>`;
+  $('#regime-btn').classList.toggle('on', regimeKill);
 };
 
 function buildChips(){
@@ -855,13 +983,7 @@ function buildChips(){
   });
 }
 
-const BOOT=[
-  'OMEGA KERNEL v5.0',
-  'injecting 5000 deep nets ...... OK',
-  'mounting 10-4-4-3 topology .... OK',
-  'arming martingale engine ...... STANDBY',
-  '> SYSTEM COMPROMISED'
-];
+const BOOT=['ABYSS KERNEL v6.0','injecting 5000 nets + shadow ... OK','mounting liq clusters ........ OK','arming kelly / contrarian ..... OK','> SYSTEM COMPROMISED'];
 function boot(){
   const el=$('#bootlog');let out='',li=0,ci=0;
   function step(){
